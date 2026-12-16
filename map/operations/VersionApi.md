@@ -12,6 +12,7 @@ Accessor: `client.VersionApi` · Source: `src/AmazonHealthomics/Api/VersionApi.c
 - **Signature**: `CreateAnnotationStoreVersion(CreateAnnotationStoreVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Name`
 - **Returns**: `CreateAnnotationStoreVersionResponse`
+- **Result**: `Task<ApiResult<CreateAnnotationStoreVersionResponse, CreateAnnotationStoreVersionError>> CreateAnnotationStoreVersionAsResult(CreateAnnotationStoreVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateAnnotationStoreVersionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -35,6 +36,7 @@ Accessor: `client.VersionApi` · Source: `src/AmazonHealthomics/Api/VersionApi.c
 - **Signature**: `CreateWorkflowVersion(CreateWorkflowVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `WorkflowId`
 - **Returns**: `CreateWorkflowVersionResponse`
+- **Result**: `Task<ApiResult<CreateWorkflowVersionResponse, CreateWorkflowVersionError>> CreateWorkflowVersionAsResult(CreateWorkflowVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateWorkflowVersionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRequestTimeoutException([NotNullWhen(true)] out RequestTimeoutException? value)` [408] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -60,6 +62,7 @@ Accessor: `client.VersionApi` · Source: `src/AmazonHealthomics/Api/VersionApi.c
   - required: `Name`
 - **Query params (wire ← C#)**: `force` ← `Force`
 - **Returns**: `DeleteAnnotationStoreVersionsResponse`
+- **Result**: `Task<ApiResult<DeleteAnnotationStoreVersionsResponse, DeleteAnnotationStoreVersions2Error>> DeleteAnnotationStoreVersions2AsResult(DeleteAnnotationStoreVersions2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteAnnotationStoreVersions2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -82,6 +85,7 @@ Accessor: `client.VersionApi` · Source: `src/AmazonHealthomics/Api/VersionApi.c
 - **Signature**: `DeleteWorkflowVersion(DeleteWorkflowVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `WorkflowId`, `VersionName`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteWorkflowVersionError>> DeleteWorkflowVersionAsResult(DeleteWorkflowVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteWorkflowVersionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRequestTimeoutException([NotNullWhen(true)] out RequestTimeoutException? value)` [408] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -104,6 +108,7 @@ Accessor: `client.VersionApi` · Source: `src/AmazonHealthomics/Api/VersionApi.c
 - **Signature**: `GetAnnotationStoreVersion(GetAnnotationStoreVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Name`, `VersionName`
 - **Returns**: `GetAnnotationStoreVersionResponse`
+- **Result**: `Task<ApiResult<GetAnnotationStoreVersionResponse, GetAnnotationStoreVersionError>> GetAnnotationStoreVersionAsResult(GetAnnotationStoreVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAnnotationStoreVersionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -125,6 +130,7 @@ Accessor: `client.VersionApi` · Source: `src/AmazonHealthomics/Api/VersionApi.c
   - required: `WorkflowId`, `VersionName`
 - **Query params (wire ← C#)**: `type` ← `Type`, `export` ← `Export`, `workflowOwnerId` ← `WorkflowOwnerId`
 - **Returns**: `GetWorkflowVersionResponse`
+- **Result**: `Task<ApiResult<GetWorkflowVersionResponse, GetWorkflowVersionError>> GetWorkflowVersionAsResult(GetWorkflowVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetWorkflowVersionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRequestTimeoutException([NotNullWhen(true)] out RequestTimeoutException? value)` [408] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -149,6 +155,7 @@ Accessor: `client.VersionApi` · Source: `src/AmazonHealthomics/Api/VersionApi.c
   - required: `Name`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListAnnotationStoreVersionsResponse`
+- **Result**: `Task<ApiResult<ListAnnotationStoreVersionsResponse, ListAnnotationStoreVersions2Error>> ListAnnotationStoreVersions2AsResult(ListAnnotationStoreVersions2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAnnotationStoreVersions2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -171,6 +178,7 @@ Accessor: `client.VersionApi` · Source: `src/AmazonHealthomics/Api/VersionApi.c
   - required: `WorkflowId`
 - **Query params (wire ← C#)**: `type` ← `Type`, `workflowOwnerId` ← `WorkflowOwnerId`, `startingToken` ← `StartingToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListWorkflowVersionsResponse`
+- **Result**: `Task<ApiResult<ListWorkflowVersionsResponse, ListWorkflowVersionsError>> ListWorkflowVersionsAsResult(ListWorkflowVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListWorkflowVersionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRequestTimeoutException([NotNullWhen(true)] out RequestTimeoutException? value)` [408] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -194,6 +202,7 @@ Accessor: `client.VersionApi` · Source: `src/AmazonHealthomics/Api/VersionApi.c
 - **Signature**: `UpdateAnnotationStoreVersion(UpdateAnnotationStoreVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Name`, `VersionName`
 - **Returns**: `UpdateAnnotationStoreVersionResponse`
+- **Result**: `Task<ApiResult<UpdateAnnotationStoreVersionResponse, UpdateAnnotationStoreVersionError>> UpdateAnnotationStoreVersionAsResult(UpdateAnnotationStoreVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateAnnotationStoreVersionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -215,6 +224,7 @@ Accessor: `client.VersionApi` · Source: `src/AmazonHealthomics/Api/VersionApi.c
 - **Signature**: `UpdateWorkflowVersion(UpdateWorkflowVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `WorkflowId`, `VersionName`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, UpdateWorkflowVersionError>> UpdateWorkflowVersionAsResult(UpdateWorkflowVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateWorkflowVersionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRequestTimeoutException([NotNullWhen(true)] out RequestTimeoutException? value)` [408] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -12,6 +12,7 @@ Accessor: `client.Import` · Source: `src/AmazonHealthomics/Api/Import.cs` · 8 
 - **Signature**: `CancelAnnotationImportJob(CancelAnnotationImportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `JobId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, CancelAnnotationImportJobError>> CancelAnnotationImportJobAsResult(CancelAnnotationImportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CancelAnnotationImportJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -31,6 +32,7 @@ Accessor: `client.Import` · Source: `src/AmazonHealthomics/Api/Import.cs` · 8 
 - **Signature**: `CancelVariantImportJob(CancelVariantImportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `JobId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, CancelVariantImportJobError>> CancelVariantImportJobAsResult(CancelVariantImportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CancelVariantImportJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -50,6 +52,7 @@ Accessor: `client.Import` · Source: `src/AmazonHealthomics/Api/Import.cs` · 8 
 - **Signature**: `GetAnnotationImportJob(GetAnnotationImportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `JobId`
 - **Returns**: `GetAnnotationImportResponse`
+- **Result**: `Task<ApiResult<GetAnnotationImportResponse, GetAnnotationImportJobError>> GetAnnotationImportJobAsResult(GetAnnotationImportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAnnotationImportJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -70,6 +73,7 @@ Accessor: `client.Import` · Source: `src/AmazonHealthomics/Api/Import.cs` · 8 
 - **Signature**: `GetVariantImportJob(GetVariantImportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `JobId`
 - **Returns**: `GetVariantImportResponse`
+- **Result**: `Task<ApiResult<GetVariantImportResponse, GetVariantImportJobError>> GetVariantImportJobAsResult(GetVariantImportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetVariantImportJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -90,6 +94,7 @@ Accessor: `client.Import` · Source: `src/AmazonHealthomics/Api/Import.cs` · 8 
 - **Signature**: `ListAnnotationImportJobs(ListAnnotationImportJobsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListAnnotationImportJobsResponse`
+- **Result**: `Task<ApiResult<ListAnnotationImportJobsResponse, ListAnnotationImportJobsError>> ListAnnotationImportJobsAsResult(ListAnnotationImportJobsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAnnotationImportJobsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -111,6 +116,7 @@ Accessor: `client.Import` · Source: `src/AmazonHealthomics/Api/Import.cs` · 8 
 - **Signature**: `ListVariantImportJobs(ListVariantImportJobsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListVariantImportJobsResponse`
+- **Result**: `Task<ApiResult<ListVariantImportJobsResponse, ListVariantImportJobsError>> ListVariantImportJobsAsResult(ListVariantImportJobsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListVariantImportJobsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -131,6 +137,7 @@ Accessor: `client.Import` · Source: `src/AmazonHealthomics/Api/Import.cs` · 8 
 - **Auth**: `options.Sigv4`
 - **Signature**: `StartAnnotationImportJob(StartAnnotationImportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `StartAnnotationImportResponse`
+- **Result**: `Task<ApiResult<StartAnnotationImportResponse, StartAnnotationImportJobError>> StartAnnotationImportJobAsResult(StartAnnotationImportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartAnnotationImportJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -152,6 +159,7 @@ Accessor: `client.Import` · Source: `src/AmazonHealthomics/Api/Import.cs` · 8 
 - **Auth**: `options.Sigv4`
 - **Signature**: `StartVariantImportJob(StartVariantImportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `StartVariantImportResponse`
+- **Result**: `Task<ApiResult<StartVariantImportResponse, StartVariantImportJobError>> StartVariantImportJobAsResult(StartVariantImportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartVariantImportJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

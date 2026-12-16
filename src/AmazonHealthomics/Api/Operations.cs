@@ -54,6 +54,32 @@ public sealed class Operations
             cancellationToken);
 
     /// <summary>
+    /// Delete Annotation Store Versions
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DeleteAnnotationStoreVersionsResponse"/> of <see cref="DeleteAnnotationStoreVersionsError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes one or multiple versions of an annotation store.
+    /// </remarks>
+    public Task<ApiResult<DeleteAnnotationStoreVersionsResponse, DeleteAnnotationStoreVersionsError>> DeleteAnnotationStoreVersionsAsResult(DeleteAnnotationStoreVersionsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/annotationStore/{name}/versions/delete"),
+            [new TemplateParam("name", request.Name)],
+            [new Param("force", request.Force)],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<DeleteAnnotationStoreVersionsResponse>(),
+            DeleteAnnotationStoreVersionsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List Annotation Store Versions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -81,6 +107,32 @@ public sealed class Operations
             cancellationToken);
 
     /// <summary>
+    /// List Annotation Store Versions
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListAnnotationStoreVersionsResponse"/> of <see cref="ListAnnotationStoreVersionsError"/> instance.</returns>
+    /// <remarks>
+    /// Lists the versions of an annotation store.
+    /// </remarks>
+    public Task<ApiResult<ListAnnotationStoreVersionsResponse, ListAnnotationStoreVersionsError>> ListAnnotationStoreVersionsAsResult(ListAnnotationStoreVersionsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/annotationStore/{name}/versions"),
+            [new TemplateParam("name", request.Name)],
+            [new Param("maxResults", request.MaxResults), new Param("nextToken", request.NextToken)],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ListAnnotationStoreVersionsResponse>(),
+            ListAnnotationStoreVersionsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List Shares
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -95,6 +147,32 @@ public sealed class Operations
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/shares"),
+            [],
+            [new Param("nextToken", request.NextToken), new Param("maxResults", request.MaxResults)],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ListSharesResponse>(),
+            ListSharesError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List Shares
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListSharesResponse"/> of <see cref="ListSharesError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieves the resource shares associated with an account. Use the filter parameter to retrieve a specific subset of the shares.
+    /// </remarks>
+    public Task<ApiResult<ListSharesResponse, ListSharesError>> ListSharesAsResult(ListSharesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/shares"),
             [],
             [new Param("nextToken", request.NextToken), new Param("maxResults", request.MaxResults)],

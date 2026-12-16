@@ -54,6 +54,32 @@ public sealed class RunGroup
             cancellationToken);
 
     /// <summary>
+    /// Create Run Group
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CreateRunGroupResponse"/> of <see cref="CreateRunGroupError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a run group to limit the compute resources for the runs that are added to the group. Returns an ARN, ID, and tags for the run group.
+    /// </remarks>
+    public Task<ApiResult<CreateRunGroupResponse, CreateRunGroupError>> CreateRunGroupAsResult(CreateRunGroupRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/runGroup"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CreateRunGroupResponse>(),
+            CreateRunGroupError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete Run Group
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -81,6 +107,32 @@ public sealed class RunGroup
             cancellationToken);
 
     /// <summary>
+    /// Delete Run Group
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="string"/> of <see cref="DeleteRunGroupError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes a run group and returns a response with no body if the operation is successful. To verify that the run group is deleted: Use ListRunGroups to confirm the workflow no longer appears in the list. Use GetRunGroup to verify the workflow cannot be found.
+    /// </remarks>
+    public Task<ApiResult<string, DeleteRunGroupError>> DeleteRunGroupAsResult(DeleteRunGroupRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/runGroup/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<string>(),
+            DeleteRunGroupError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Run Group
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -95,6 +147,32 @@ public sealed class RunGroup
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/runGroup/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GetRunGroupResponse>(),
+            GetRunGroupError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Run Group
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GetRunGroupResponse"/> of <see cref="GetRunGroupError"/> instance.</returns>
+    /// <remarks>
+    /// Gets information about a run group and returns its metadata.
+    /// </remarks>
+    public Task<ApiResult<GetRunGroupResponse, GetRunGroupError>> GetRunGroupAsResult(GetRunGroupRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/runGroup/{id}"),
             [new TemplateParam("id", request.Id)],
             [],
@@ -139,6 +217,36 @@ public sealed class RunGroup
             cancellationToken);
 
     /// <summary>
+    /// List Run Groups
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListRunGroupsResponse"/> of <see cref="ListRunGroupsError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieves a list of all run groups and returns the metadata for each run group.
+    /// </remarks>
+    public Task<ApiResult<ListRunGroupsResponse, ListRunGroupsError>> ListRunGroupsAsResult(ListRunGroupsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/runGroup"),
+            [],
+            [
+                new Param("name", request.Name),
+                new Param("startingToken", request.StartingToken),
+                new Param("maxResults", request.MaxResults),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListRunGroupsResponse>(),
+            ListRunGroupsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update Run Group
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -153,6 +261,32 @@ public sealed class RunGroup
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/runGroup/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<string>(),
+            UpdateRunGroupError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update Run Group
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="string"/> of <see cref="UpdateRunGroupError"/> instance.</returns>
+    /// <remarks>
+    /// Updates the settings of a run group and returns a response with no body if the operation is successful. You can update the following settings with UpdateRunGroup: Maximum number of CPUs Run time (measured in minutes) Number of GPUs Number of concurrent runs Group name To confirm that the settings have been successfully updated, use the ListRunGroups or GetRunGroup API operations to verify that the desired changes have been made.
+    /// </remarks>
+    public Task<ApiResult<string, UpdateRunGroupError>> UpdateRunGroupAsResult(UpdateRunGroupRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/runGroup/{id}"),
             [new TemplateParam("id", request.Id)],
             [],

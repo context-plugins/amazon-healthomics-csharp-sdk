@@ -12,6 +12,7 @@ Accessor: `client.Sequencestore` · Source: `src/AmazonHealthomics/Api/Sequences
 - **Signature**: `AbortMultipartReadSetUpload(AbortMultipartReadSetUploadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SequenceStoreId`, `UploadId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, AbortMultipartReadSetUploadError>> AbortMultipartReadSetUploadAsResult(AbortMultipartReadSetUploadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AbortMultipartReadSetUploadError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetNotSupportedOperationException([NotNullWhen(true)] out NotSupportedOperationException? value)` [405] · `TryGetRequestTimeoutException([NotNullWhen(true)] out RequestTimeoutException? value)` [408] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -34,6 +35,7 @@ Accessor: `client.Sequencestore` · Source: `src/AmazonHealthomics/Api/Sequences
 - **Signature**: `BatchDeleteReadSet(BatchDeleteReadSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SequenceStoreId`
 - **Returns**: `BatchDeleteReadSetResponse`
+- **Result**: `Task<ApiResult<BatchDeleteReadSetResponse, BatchDeleteReadSetError>> BatchDeleteReadSetAsResult(BatchDeleteReadSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchDeleteReadSetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRequestTimeoutException([NotNullWhen(true)] out RequestTimeoutException? value)` [408] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -56,6 +58,7 @@ Accessor: `client.Sequencestore` · Source: `src/AmazonHealthomics/Api/Sequences
 - **Signature**: `CompleteMultipartReadSetUpload(CompleteMultipartReadSetUploadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SequenceStoreId`, `UploadId`
 - **Returns**: `CompleteMultipartReadSetUploadResponse`
+- **Result**: `Task<ApiResult<CompleteMultipartReadSetUploadResponse, CompleteMultipartReadSetUploadError>> CompleteMultipartReadSetUploadAsResult(CompleteMultipartReadSetUploadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CompleteMultipartReadSetUploadError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetNotSupportedOperationException([NotNullWhen(true)] out NotSupportedOperationException? value)` [405] · `TryGetRequestTimeoutException([NotNullWhen(true)] out RequestTimeoutException? value)` [408] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -80,6 +83,7 @@ Accessor: `client.Sequencestore` · Source: `src/AmazonHealthomics/Api/Sequences
 - **Signature**: `CreateMultipartReadSetUpload(CreateMultipartReadSetUploadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SequenceStoreId`
 - **Returns**: `CreateMultipartReadSetUploadResponse`
+- **Result**: `Task<ApiResult<CreateMultipartReadSetUploadResponse, CreateMultipartReadSetUploadError>> CreateMultipartReadSetUploadAsResult(CreateMultipartReadSetUploadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateMultipartReadSetUploadError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetNotSupportedOperationException([NotNullWhen(true)] out NotSupportedOperationException? value)` [405] · `TryGetRequestTimeoutException([NotNullWhen(true)] out RequestTimeoutException? value)` [408] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -103,6 +107,7 @@ Accessor: `client.Sequencestore` · Source: `src/AmazonHealthomics/Api/Sequences
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateSequenceStore(CreateSequenceStoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateSequenceStoreResponse`
+- **Result**: `Task<ApiResult<CreateSequenceStoreResponse, CreateSequenceStoreError>> CreateSequenceStoreAsResult(CreateSequenceStoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateSequenceStoreError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetRequestTimeoutException([NotNullWhen(true)] out RequestTimeoutException? value)` [408] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -125,6 +130,7 @@ Accessor: `client.Sequencestore` · Source: `src/AmazonHealthomics/Api/Sequences
 - **Signature**: `DeleteSequenceStore(DeleteSequenceStoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteSequenceStoreError>> DeleteSequenceStoreAsResult(DeleteSequenceStoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteSequenceStoreError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRequestTimeoutException([NotNullWhen(true)] out RequestTimeoutException? value)` [408] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -147,6 +153,7 @@ Accessor: `client.Sequencestore` · Source: `src/AmazonHealthomics/Api/Sequences
   - required: `Id`, `SequenceStoreId`, `PartNumber`
 - **Query params (wire ← C#)**: `partNumber` ← `PartNumber`, `file` ← `File`
 - **Returns**: `GetReadSetResponse`
+- **Result**: `Task<ApiResult<GetReadSetResponse, GetReadSetError>> GetReadSetAsResult(GetReadSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetReadSetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRequestTimeoutException([NotNullWhen(true)] out RequestTimeoutException? value)` [408] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRangeNotSatisfiableException([NotNullWhen(true)] out RangeNotSatisfiableException? value)` [416] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -170,6 +177,7 @@ Accessor: `client.Sequencestore` · Source: `src/AmazonHealthomics/Api/Sequences
 - **Signature**: `GetReadSetActivationJob(GetReadSetActivationJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `SequenceStoreId`
 - **Returns**: `GetReadSetActivationJobResponse`
+- **Result**: `Task<ApiResult<GetReadSetActivationJobResponse, GetReadSetActivationJobError>> GetReadSetActivationJobAsResult(GetReadSetActivationJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetReadSetActivationJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRequestTimeoutException([NotNullWhen(true)] out RequestTimeoutException? value)` [408] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -191,6 +199,7 @@ Accessor: `client.Sequencestore` · Source: `src/AmazonHealthomics/Api/Sequences
 - **Signature**: `GetReadSetExportJob(GetReadSetExportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SequenceStoreId`, `Id`
 - **Returns**: `GetReadSetExportJobResponse`
+- **Result**: `Task<ApiResult<GetReadSetExportJobResponse, GetReadSetExportJobError>> GetReadSetExportJobAsResult(GetReadSetExportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetReadSetExportJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRequestTimeoutException([NotNullWhen(true)] out RequestTimeoutException? value)` [408] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -212,6 +221,7 @@ Accessor: `client.Sequencestore` · Source: `src/AmazonHealthomics/Api/Sequences
 - **Signature**: `GetReadSetImportJob(GetReadSetImportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `SequenceStoreId`
 - **Returns**: `GetReadSetImportJobResponse`
+- **Result**: `Task<ApiResult<GetReadSetImportJobResponse, GetReadSetImportJobError>> GetReadSetImportJobAsResult(GetReadSetImportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetReadSetImportJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRequestTimeoutException([NotNullWhen(true)] out RequestTimeoutException? value)` [408] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -233,6 +243,7 @@ Accessor: `client.Sequencestore` · Source: `src/AmazonHealthomics/Api/Sequences
 - **Signature**: `GetReadSetMetadata(GetReadSetMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `SequenceStoreId`
 - **Returns**: `GetReadSetMetadataResponse`
+- **Result**: `Task<ApiResult<GetReadSetMetadataResponse, GetReadSetMetadataError>> GetReadSetMetadataAsResult(GetReadSetMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetReadSetMetadataError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRequestTimeoutException([NotNullWhen(true)] out RequestTimeoutException? value)` [408] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -254,6 +265,7 @@ Accessor: `client.Sequencestore` · Source: `src/AmazonHealthomics/Api/Sequences
 - **Signature**: `GetSequenceStore(GetSequenceStoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `GetSequenceStoreResponse`
+- **Result**: `Task<ApiResult<GetSequenceStoreResponse, GetSequenceStoreError>> GetSequenceStoreAsResult(GetSequenceStoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetSequenceStoreError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRequestTimeoutException([NotNullWhen(true)] out RequestTimeoutException? value)` [408] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -276,6 +288,7 @@ Accessor: `client.Sequencestore` · Source: `src/AmazonHealthomics/Api/Sequences
   - required: `SequenceStoreId`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListMultipartReadSetUploadsResponse`
+- **Result**: `Task<ApiResult<ListMultipartReadSetUploadsResponse, ListMultipartReadSetUploadsError>> ListMultipartReadSetUploadsAsResult(ListMultipartReadSetUploadsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListMultipartReadSetUploadsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetNotSupportedOperationException([NotNullWhen(true)] out NotSupportedOperationException? value)` [405] · `TryGetRequestTimeoutException([NotNullWhen(true)] out RequestTimeoutException? value)` [408] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -300,6 +313,7 @@ Accessor: `client.Sequencestore` · Source: `src/AmazonHealthomics/Api/Sequences
   - required: `SequenceStoreId`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListReadSetActivationJobsResponse`
+- **Result**: `Task<ApiResult<ListReadSetActivationJobsResponse, ListReadSetActivationJobsError>> ListReadSetActivationJobsAsResult(ListReadSetActivationJobsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListReadSetActivationJobsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRequestTimeoutException([NotNullWhen(true)] out RequestTimeoutException? value)` [408] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -323,6 +337,7 @@ Accessor: `client.Sequencestore` · Source: `src/AmazonHealthomics/Api/Sequences
   - required: `SequenceStoreId`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListReadSetExportJobsResponse`
+- **Result**: `Task<ApiResult<ListReadSetExportJobsResponse, ListReadSetExportJobsError>> ListReadSetExportJobsAsResult(ListReadSetExportJobsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListReadSetExportJobsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRequestTimeoutException([NotNullWhen(true)] out RequestTimeoutException? value)` [408] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -346,6 +361,7 @@ Accessor: `client.Sequencestore` · Source: `src/AmazonHealthomics/Api/Sequences
   - required: `SequenceStoreId`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListReadSetImportJobsResponse`
+- **Result**: `Task<ApiResult<ListReadSetImportJobsResponse, ListReadSetImportJobsError>> ListReadSetImportJobsAsResult(ListReadSetImportJobsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListReadSetImportJobsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRequestTimeoutException([NotNullWhen(true)] out RequestTimeoutException? value)` [408] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -369,6 +385,7 @@ Accessor: `client.Sequencestore` · Source: `src/AmazonHealthomics/Api/Sequences
   - required: `SequenceStoreId`, `UploadId`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListReadSetUploadPartsResponse`
+- **Result**: `Task<ApiResult<ListReadSetUploadPartsResponse, ListReadSetUploadPartsError>> ListReadSetUploadPartsAsResult(ListReadSetUploadPartsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListReadSetUploadPartsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetNotSupportedOperationException([NotNullWhen(true)] out NotSupportedOperationException? value)` [405] · `TryGetRequestTimeoutException([NotNullWhen(true)] out RequestTimeoutException? value)` [408] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -394,6 +411,7 @@ Accessor: `client.Sequencestore` · Source: `src/AmazonHealthomics/Api/Sequences
   - required: `SequenceStoreId`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListReadSetsResponse`
+- **Result**: `Task<ApiResult<ListReadSetsResponse, ListReadSetsError>> ListReadSetsAsResult(ListReadSetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListReadSetsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRequestTimeoutException([NotNullWhen(true)] out RequestTimeoutException? value)` [408] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -416,6 +434,7 @@ Accessor: `client.Sequencestore` · Source: `src/AmazonHealthomics/Api/Sequences
 - **Signature**: `StartReadSetActivationJob(StartReadSetActivationJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SequenceStoreId`
 - **Returns**: `StartReadSetActivationJobResponse`
+- **Result**: `Task<ApiResult<StartReadSetActivationJobResponse, StartReadSetActivationJobError>> StartReadSetActivationJobAsResult(StartReadSetActivationJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartReadSetActivationJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRequestTimeoutException([NotNullWhen(true)] out RequestTimeoutException? value)` [408] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -439,6 +458,7 @@ Accessor: `client.Sequencestore` · Source: `src/AmazonHealthomics/Api/Sequences
 - **Signature**: `StartReadSetExportJob(StartReadSetExportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SequenceStoreId`
 - **Returns**: `StartReadSetExportJobResponse`
+- **Result**: `Task<ApiResult<StartReadSetExportJobResponse, StartReadSetExportJobError>> StartReadSetExportJobAsResult(StartReadSetExportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartReadSetExportJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRequestTimeoutException([NotNullWhen(true)] out RequestTimeoutException? value)` [408] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -462,6 +482,7 @@ Accessor: `client.Sequencestore` · Source: `src/AmazonHealthomics/Api/Sequences
 - **Signature**: `StartReadSetImportJob(StartReadSetImportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SequenceStoreId`
 - **Returns**: `StartReadSetImportJobResponse`
+- **Result**: `Task<ApiResult<StartReadSetImportJobResponse, StartReadSetImportJobError>> StartReadSetImportJobAsResult(StartReadSetImportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartReadSetImportJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRequestTimeoutException([NotNullWhen(true)] out RequestTimeoutException? value)` [408] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -486,6 +507,7 @@ Accessor: `client.Sequencestore` · Source: `src/AmazonHealthomics/Api/Sequences
   - required: `SequenceStoreId`, `UploadId`, `PartSource`, `PartNumber`
 - **Query params (wire ← C#)**: `partSource` ← `PartSource`, `partNumber` ← `PartNumber`
 - **Returns**: `UploadReadSetPartResponse`
+- **Result**: `Task<ApiResult<UploadReadSetPartResponse, UploadReadSetPartError>> UploadReadSetPartAsResult(UploadReadSetPartRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UploadReadSetPartError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetNotSupportedOperationException([NotNullWhen(true)] out NotSupportedOperationException? value)` [405] · `TryGetRequestTimeoutException([NotNullWhen(true)] out RequestTimeoutException? value)` [408] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

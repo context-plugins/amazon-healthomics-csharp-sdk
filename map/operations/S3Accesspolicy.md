@@ -12,6 +12,7 @@ Accessor: `client.S3Accesspolicy` · Source: `src/AmazonHealthomics/Api/S3Access
 - **Signature**: `DeleteS3AccessPolicy(DeleteS3AccessPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `S3AccessPointArn`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteS3AccessPolicyError>> DeleteS3AccessPolicyAsResult(DeleteS3AccessPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteS3AccessPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetNotSupportedOperationException([NotNullWhen(true)] out NotSupportedOperationException? value)` [405] · `TryGetRequestTimeoutException([NotNullWhen(true)] out RequestTimeoutException? value)` [408] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.S3Accesspolicy` · Source: `src/AmazonHealthomics/Api/S3Access
 - **Signature**: `GetS3AccessPolicy(GetS3AccessPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `S3AccessPointArn`
 - **Returns**: `GetS3AccessPolicyResponse`
+- **Result**: `Task<ApiResult<GetS3AccessPolicyResponse, GetS3AccessPolicyError>> GetS3AccessPolicyAsResult(GetS3AccessPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetS3AccessPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetNotSupportedOperationException([NotNullWhen(true)] out NotSupportedOperationException? value)` [405] · `TryGetRequestTimeoutException([NotNullWhen(true)] out RequestTimeoutException? value)` [408] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -56,6 +58,7 @@ Accessor: `client.S3Accesspolicy` · Source: `src/AmazonHealthomics/Api/S3Access
 - **Signature**: `PutS3AccessPolicy(PutS3AccessPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `S3AccessPointArn`
 - **Returns**: `PutS3AccessPolicyResponse`
+- **Result**: `Task<ApiResult<PutS3AccessPolicyResponse, PutS3AccessPolicyError>> PutS3AccessPolicyAsResult(PutS3AccessPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutS3AccessPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetNotSupportedOperationException([NotNullWhen(true)] out NotSupportedOperationException? value)` [405] · `TryGetRequestTimeoutException([NotNullWhen(true)] out RequestTimeoutException? value)` [408] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

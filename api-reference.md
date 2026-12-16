@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -49,6 +49,30 @@ catch (ApiException<CreateAnnotationStoreError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AnnotationStore.CreateAnnotationStoreAsResult(new CreateAnnotationStoreRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateAnnotationStoreResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -67,6 +91,8 @@ catch (ApiException<CreateAnnotationStoreError> ex)
 **OnSuccess**: <code>[CreateAnnotationStoreResponse](src/AmazonHealthomics/Models/CreateAnnotationStoreResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[CreateAnnotationStoreError](src/AmazonHealthomics/Errors/CreateAnnotationStoreError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateAnnotationStoreResponse, CreateAnnotationStoreError&gt;&gt; CreateAnnotationStoreAsResult(CreateAnnotationStoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -118,6 +144,33 @@ catch (ApiException<DeleteAnnotationStoreError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AnnotationStore.DeleteAnnotationStoreAsResult(new DeleteAnnotationStoreRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteAnnotationStoreResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -136,6 +189,8 @@ catch (ApiException<DeleteAnnotationStoreError> ex)
 **OnSuccess**: <code>[DeleteAnnotationStoreResponse](src/AmazonHealthomics/Models/DeleteAnnotationStoreResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[DeleteAnnotationStoreError](src/AmazonHealthomics/Errors/DeleteAnnotationStoreError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteAnnotationStoreResponse, DeleteAnnotationStoreError&gt;&gt; DeleteAnnotationStoreAsResult(DeleteAnnotationStoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -187,6 +242,33 @@ catch (ApiException<GetAnnotationStoreError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AnnotationStore.GetAnnotationStoreAsResult(new GetAnnotationStoreRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetAnnotationStoreResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -205,6 +287,8 @@ catch (ApiException<GetAnnotationStoreError> ex)
 **OnSuccess**: <code>[GetAnnotationStoreResponse](src/AmazonHealthomics/Models/GetAnnotationStoreResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[GetAnnotationStoreError](src/AmazonHealthomics/Errors/GetAnnotationStoreError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetAnnotationStoreResponse, GetAnnotationStoreError&gt;&gt; GetAnnotationStoreAsResult(GetAnnotationStoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -256,6 +340,33 @@ catch (ApiException<UpdateAnnotationStoreError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AnnotationStore.UpdateAnnotationStoreAsResult(new UpdateAnnotationStoreRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateAnnotationStoreResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -274,6 +385,8 @@ catch (ApiException<UpdateAnnotationStoreError> ex)
 **OnSuccess**: <code>[UpdateAnnotationStoreResponse](src/AmazonHealthomics/Models/UpdateAnnotationStoreResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[UpdateAnnotationStoreError](src/AmazonHealthomics/Errors/UpdateAnnotationStoreError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateAnnotationStoreResponse, UpdateAnnotationStoreError&gt;&gt; UpdateAnnotationStoreAsResult(UpdateAnnotationStoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -326,6 +439,30 @@ catch (ApiException<CreateAnnotationStore2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AnnotationStores.CreateAnnotationStore2AsResult(new CreateAnnotationStore2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateAnnotationStoreResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -344,6 +481,8 @@ catch (ApiException<CreateAnnotationStore2Error> ex)
 **OnSuccess**: <code>[CreateAnnotationStoreResponse](src/AmazonHealthomics/Models/CreateAnnotationStoreResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[CreateAnnotationStore2Error](src/AmazonHealthomics/Errors/CreateAnnotationStore2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateAnnotationStoreResponse, CreateAnnotationStore2Error&gt;&gt; CreateAnnotationStore2AsResult(CreateAnnotationStore2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -395,6 +534,33 @@ catch (ApiException<DeleteAnnotationStore2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AnnotationStores.DeleteAnnotationStore2AsResult(new DeleteAnnotationStore2Request
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteAnnotationStoreResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -413,6 +579,8 @@ catch (ApiException<DeleteAnnotationStore2Error> ex)
 **OnSuccess**: <code>[DeleteAnnotationStoreResponse](src/AmazonHealthomics/Models/DeleteAnnotationStoreResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[DeleteAnnotationStore2Error](src/AmazonHealthomics/Errors/DeleteAnnotationStore2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteAnnotationStoreResponse, DeleteAnnotationStore2Error&gt;&gt; DeleteAnnotationStore2AsResult(DeleteAnnotationStore2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -464,6 +632,33 @@ catch (ApiException<GetAnnotationStore2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AnnotationStores.GetAnnotationStore2AsResult(new GetAnnotationStore2Request
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetAnnotationStoreResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -482,6 +677,8 @@ catch (ApiException<GetAnnotationStore2Error> ex)
 **OnSuccess**: <code>[GetAnnotationStoreResponse](src/AmazonHealthomics/Models/GetAnnotationStoreResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[GetAnnotationStore2Error](src/AmazonHealthomics/Errors/GetAnnotationStore2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetAnnotationStoreResponse, GetAnnotationStore2Error&gt;&gt; GetAnnotationStore2AsResult(GetAnnotationStore2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -530,6 +727,30 @@ catch (ApiException<ListAnnotationStoresError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AnnotationStores.ListAnnotationStoresAsResult(new ListAnnotationStoresRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAnnotationStoresResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -548,6 +769,8 @@ catch (ApiException<ListAnnotationStoresError> ex)
 **OnSuccess**: <code>[ListAnnotationStoresResponse](src/AmazonHealthomics/Models/ListAnnotationStoresResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[ListAnnotationStoresError](src/AmazonHealthomics/Errors/ListAnnotationStoresError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAnnotationStoresResponse, ListAnnotationStoresError&gt;&gt; ListAnnotationStoresAsResult(ListAnnotationStoresRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -599,6 +822,33 @@ catch (ApiException<UpdateAnnotationStore2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AnnotationStores.UpdateAnnotationStore2AsResult(new UpdateAnnotationStore2Request
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateAnnotationStoreResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -617,6 +867,8 @@ catch (ApiException<UpdateAnnotationStore2Error> ex)
 **OnSuccess**: <code>[UpdateAnnotationStoreResponse](src/AmazonHealthomics/Models/UpdateAnnotationStoreResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[UpdateAnnotationStore2Error](src/AmazonHealthomics/Errors/UpdateAnnotationStore2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateAnnotationStoreResponse, UpdateAnnotationStore2Error&gt;&gt; UpdateAnnotationStore2AsResult(UpdateAnnotationStore2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -669,6 +921,30 @@ catch (ApiException<CreateConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ConfigurationApi.CreateConfigurationAsResult(new CreateConfigurationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -687,6 +963,8 @@ catch (ApiException<CreateConfigurationError> ex)
 **OnSuccess**: <code>[CreateConfigurationResponse](src/AmazonHealthomics/Models/CreateConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[CreateConfigurationError](src/AmazonHealthomics/Errors/CreateConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateConfigurationResponse, CreateConfigurationError&gt;&gt; CreateConfigurationAsResult(CreateConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -738,6 +1016,33 @@ catch (ApiException<DeleteConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ConfigurationApi.DeleteConfigurationAsResult(new DeleteConfigurationRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -756,6 +1061,8 @@ catch (ApiException<DeleteConfigurationError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[DeleteConfigurationError](src/AmazonHealthomics/Errors/DeleteConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteConfigurationError&gt;&gt; DeleteConfigurationAsResult(DeleteConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -807,6 +1114,33 @@ catch (ApiException<GetConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ConfigurationApi.GetConfigurationAsResult(new GetConfigurationRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -825,6 +1159,8 @@ catch (ApiException<GetConfigurationError> ex)
 **OnSuccess**: <code>[GetConfigurationResponse](src/AmazonHealthomics/Models/GetConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[GetConfigurationError](src/AmazonHealthomics/Errors/GetConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetConfigurationResponse, GetConfigurationError&gt;&gt; GetConfigurationAsResult(GetConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -873,6 +1209,30 @@ catch (ApiException<ListConfigurationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ConfigurationApi.ListConfigurationsAsResult(new ListConfigurationsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListConfigurationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -891,6 +1251,8 @@ catch (ApiException<ListConfigurationsError> ex)
 **OnSuccess**: <code>[ListConfigurationsResponse](src/AmazonHealthomics/Models/ListConfigurationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[ListConfigurationsError](src/AmazonHealthomics/Errors/ListConfigurationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListConfigurationsResponse, ListConfigurationsError&gt;&gt; ListConfigurationsAsResult(ListConfigurationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -946,6 +1308,33 @@ catch (ApiException<CancelAnnotationImportJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Import.CancelAnnotationImportJobAsResult(new CancelAnnotationImportJobRequest
+{
+    JobId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -964,6 +1353,8 @@ catch (ApiException<CancelAnnotationImportJobError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[CancelAnnotationImportJobError](src/AmazonHealthomics/Errors/CancelAnnotationImportJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, CancelAnnotationImportJobError&gt;&gt; CancelAnnotationImportJobAsResult(CancelAnnotationImportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1015,6 +1406,33 @@ catch (ApiException<CancelVariantImportJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Import.CancelVariantImportJobAsResult(new CancelVariantImportJobRequest
+{
+    JobId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1033,6 +1451,8 @@ catch (ApiException<CancelVariantImportJobError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[CancelVariantImportJobError](src/AmazonHealthomics/Errors/CancelVariantImportJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, CancelVariantImportJobError&gt;&gt; CancelVariantImportJobAsResult(CancelVariantImportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1084,6 +1504,33 @@ catch (ApiException<GetAnnotationImportJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Import.GetAnnotationImportJobAsResult(new GetAnnotationImportJobRequest
+{
+    JobId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetAnnotationImportResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1102,6 +1549,8 @@ catch (ApiException<GetAnnotationImportJobError> ex)
 **OnSuccess**: <code>[GetAnnotationImportResponse](src/AmazonHealthomics/Models/GetAnnotationImportResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[GetAnnotationImportJobError](src/AmazonHealthomics/Errors/GetAnnotationImportJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetAnnotationImportResponse, GetAnnotationImportJobError&gt;&gt; GetAnnotationImportJobAsResult(GetAnnotationImportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1153,6 +1602,33 @@ catch (ApiException<GetVariantImportJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Import.GetVariantImportJobAsResult(new GetVariantImportJobRequest
+{
+    JobId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetVariantImportResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1171,6 +1647,8 @@ catch (ApiException<GetVariantImportJobError> ex)
 **OnSuccess**: <code>[GetVariantImportResponse](src/AmazonHealthomics/Models/GetVariantImportResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[GetVariantImportJobError](src/AmazonHealthomics/Errors/GetVariantImportJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetVariantImportResponse, GetVariantImportJobError&gt;&gt; GetVariantImportJobAsResult(GetVariantImportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1219,6 +1697,30 @@ catch (ApiException<ListAnnotationImportJobsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Import.ListAnnotationImportJobsAsResult(new ListAnnotationImportJobsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAnnotationImportJobsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1237,6 +1739,8 @@ catch (ApiException<ListAnnotationImportJobsError> ex)
 **OnSuccess**: <code>[ListAnnotationImportJobsResponse](src/AmazonHealthomics/Models/ListAnnotationImportJobsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[ListAnnotationImportJobsError](src/AmazonHealthomics/Errors/ListAnnotationImportJobsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAnnotationImportJobsResponse, ListAnnotationImportJobsError&gt;&gt; ListAnnotationImportJobsAsResult(ListAnnotationImportJobsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1285,6 +1789,30 @@ catch (ApiException<ListVariantImportJobsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Import.ListVariantImportJobsAsResult(new ListVariantImportJobsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListVariantImportJobsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1303,6 +1831,8 @@ catch (ApiException<ListVariantImportJobsError> ex)
 **OnSuccess**: <code>[ListVariantImportJobsResponse](src/AmazonHealthomics/Models/ListVariantImportJobsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[ListVariantImportJobsError](src/AmazonHealthomics/Errors/ListVariantImportJobsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListVariantImportJobsResponse, ListVariantImportJobsError&gt;&gt; ListVariantImportJobsAsResult(ListVariantImportJobsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1351,6 +1881,30 @@ catch (ApiException<StartAnnotationImportJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Import.StartAnnotationImportJobAsResult(new StartAnnotationImportJobRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartAnnotationImportResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1369,6 +1923,8 @@ catch (ApiException<StartAnnotationImportJobError> ex)
 **OnSuccess**: <code>[StartAnnotationImportResponse](src/AmazonHealthomics/Models/StartAnnotationImportResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[StartAnnotationImportJobError](src/AmazonHealthomics/Errors/StartAnnotationImportJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartAnnotationImportResponse, StartAnnotationImportJobError&gt;&gt; StartAnnotationImportJobAsResult(StartAnnotationImportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1417,6 +1973,30 @@ catch (ApiException<StartVariantImportJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Import.StartVariantImportJobAsResult(new StartVariantImportJobRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartVariantImportResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1435,6 +2015,8 @@ catch (ApiException<StartVariantImportJobError> ex)
 **OnSuccess**: <code>[StartVariantImportResponse](src/AmazonHealthomics/Models/StartVariantImportResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[StartVariantImportJobError](src/AmazonHealthomics/Errors/StartVariantImportJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartVariantImportResponse, StartVariantImportJobError&gt;&gt; StartVariantImportJobAsResult(StartVariantImportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1490,6 +2072,33 @@ catch (ApiException<DeleteAnnotationStoreVersionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteAnnotationStoreVersionsAsResult(new DeleteAnnotationStoreVersionsRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteAnnotationStoreVersionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1508,6 +2117,8 @@ catch (ApiException<DeleteAnnotationStoreVersionsError> ex)
 **OnSuccess**: <code>[DeleteAnnotationStoreVersionsResponse](src/AmazonHealthomics/Models/DeleteAnnotationStoreVersionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[DeleteAnnotationStoreVersionsError](src/AmazonHealthomics/Errors/DeleteAnnotationStoreVersionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteAnnotationStoreVersionsResponse, DeleteAnnotationStoreVersionsError&gt;&gt; DeleteAnnotationStoreVersionsAsResult(DeleteAnnotationStoreVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1559,6 +2170,33 @@ catch (ApiException<ListAnnotationStoreVersionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListAnnotationStoreVersionsAsResult(new ListAnnotationStoreVersionsRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAnnotationStoreVersionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1577,6 +2215,8 @@ catch (ApiException<ListAnnotationStoreVersionsError> ex)
 **OnSuccess**: <code>[ListAnnotationStoreVersionsResponse](src/AmazonHealthomics/Models/ListAnnotationStoreVersionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[ListAnnotationStoreVersionsError](src/AmazonHealthomics/Errors/ListAnnotationStoreVersionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAnnotationStoreVersionsResponse, ListAnnotationStoreVersionsError&gt;&gt; ListAnnotationStoreVersionsAsResult(ListAnnotationStoreVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1625,6 +2265,30 @@ catch (ApiException<ListSharesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListSharesAsResult(new ListSharesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListSharesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1643,6 +2307,8 @@ catch (ApiException<ListSharesError> ex)
 **OnSuccess**: <code>[ListSharesResponse](src/AmazonHealthomics/Models/ListSharesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[ListSharesError](src/AmazonHealthomics/Errors/ListSharesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListSharesResponse, ListSharesError&gt;&gt; ListSharesAsResult(ListSharesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1695,6 +2361,30 @@ catch (ApiException<CreateReferenceStoreError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Referencestore.CreateReferenceStoreAsResult(new CreateReferenceStoreRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateReferenceStoreResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1713,6 +2403,8 @@ catch (ApiException<CreateReferenceStoreError> ex)
 **OnSuccess**: <code>[CreateReferenceStoreResponse](src/AmazonHealthomics/Models/CreateReferenceStoreResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[CreateReferenceStoreError](src/AmazonHealthomics/Errors/CreateReferenceStoreError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateReferenceStoreResponse, CreateReferenceStoreError&gt;&gt; CreateReferenceStoreAsResult(CreateReferenceStoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1765,6 +2457,34 @@ catch (ApiException<DeleteReferenceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Referencestore.DeleteReferenceAsResult(new DeleteReferenceRequest
+{
+    Id = "some example string",
+    ReferenceStoreId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1783,6 +2503,8 @@ catch (ApiException<DeleteReferenceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[DeleteReferenceError](src/AmazonHealthomics/Errors/DeleteReferenceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteReferenceError&gt;&gt; DeleteReferenceAsResult(DeleteReferenceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1834,6 +2556,33 @@ catch (ApiException<DeleteReferenceStoreError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Referencestore.DeleteReferenceStoreAsResult(new DeleteReferenceStoreRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1852,6 +2601,8 @@ catch (ApiException<DeleteReferenceStoreError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[DeleteReferenceStoreError](src/AmazonHealthomics/Errors/DeleteReferenceStoreError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteReferenceStoreError&gt;&gt; DeleteReferenceStoreAsResult(DeleteReferenceStoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1905,6 +2656,35 @@ catch (ApiException<GetReferenceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Referencestore.GetReferenceAsResult(new GetReferenceRequest
+{
+    Id = "some example string",
+    ReferenceStoreId = "some example string",
+    PartNumber = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetReferenceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1923,6 +2703,8 @@ catch (ApiException<GetReferenceError> ex)
 **OnSuccess**: <code>[GetReferenceResponse](src/AmazonHealthomics/Models/GetReferenceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[GetReferenceError](src/AmazonHealthomics/Errors/GetReferenceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetReferenceResponse, GetReferenceError&gt;&gt; GetReferenceAsResult(GetReferenceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1975,6 +2757,34 @@ catch (ApiException<GetReferenceImportJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Referencestore.GetReferenceImportJobAsResult(new GetReferenceImportJobRequest
+{
+    Id = "some example string",
+    ReferenceStoreId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetReferenceImportJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1993,6 +2803,8 @@ catch (ApiException<GetReferenceImportJobError> ex)
 **OnSuccess**: <code>[GetReferenceImportJobResponse](src/AmazonHealthomics/Models/GetReferenceImportJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[GetReferenceImportJobError](src/AmazonHealthomics/Errors/GetReferenceImportJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetReferenceImportJobResponse, GetReferenceImportJobError&gt;&gt; GetReferenceImportJobAsResult(GetReferenceImportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2045,6 +2857,34 @@ catch (ApiException<GetReferenceMetadataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Referencestore.GetReferenceMetadataAsResult(new GetReferenceMetadataRequest
+{
+    Id = "some example string",
+    ReferenceStoreId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetReferenceMetadataResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2063,6 +2903,8 @@ catch (ApiException<GetReferenceMetadataError> ex)
 **OnSuccess**: <code>[GetReferenceMetadataResponse](src/AmazonHealthomics/Models/GetReferenceMetadataResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[GetReferenceMetadataError](src/AmazonHealthomics/Errors/GetReferenceMetadataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetReferenceMetadataResponse, GetReferenceMetadataError&gt;&gt; GetReferenceMetadataAsResult(GetReferenceMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2114,6 +2956,33 @@ catch (ApiException<GetReferenceStoreError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Referencestore.GetReferenceStoreAsResult(new GetReferenceStoreRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetReferenceStoreResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2132,6 +3001,8 @@ catch (ApiException<GetReferenceStoreError> ex)
 **OnSuccess**: <code>[GetReferenceStoreResponse](src/AmazonHealthomics/Models/GetReferenceStoreResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[GetReferenceStoreError](src/AmazonHealthomics/Errors/GetReferenceStoreError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetReferenceStoreResponse, GetReferenceStoreError&gt;&gt; GetReferenceStoreAsResult(GetReferenceStoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2183,6 +3054,33 @@ catch (ApiException<ListReferenceImportJobsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Referencestore.ListReferenceImportJobsAsResult(new ListReferenceImportJobsRequest
+{
+    ReferenceStoreId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListReferenceImportJobsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2201,6 +3099,8 @@ catch (ApiException<ListReferenceImportJobsError> ex)
 **OnSuccess**: <code>[ListReferenceImportJobsResponse](src/AmazonHealthomics/Models/ListReferenceImportJobsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[ListReferenceImportJobsError](src/AmazonHealthomics/Errors/ListReferenceImportJobsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListReferenceImportJobsResponse, ListReferenceImportJobsError&gt;&gt; ListReferenceImportJobsAsResult(ListReferenceImportJobsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2249,6 +3149,30 @@ catch (ApiException<ListReferenceStoresError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Referencestore.ListReferenceStoresAsResult(new ListReferenceStoresRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListReferenceStoresResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2267,6 +3191,8 @@ catch (ApiException<ListReferenceStoresError> ex)
 **OnSuccess**: <code>[ListReferenceStoresResponse](src/AmazonHealthomics/Models/ListReferenceStoresResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[ListReferenceStoresError](src/AmazonHealthomics/Errors/ListReferenceStoresError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListReferenceStoresResponse, ListReferenceStoresError&gt;&gt; ListReferenceStoresAsResult(ListReferenceStoresRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2318,6 +3244,33 @@ catch (ApiException<ListReferencesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Referencestore.ListReferencesAsResult(new ListReferencesRequest
+{
+    ReferenceStoreId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListReferencesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2336,6 +3289,8 @@ catch (ApiException<ListReferencesError> ex)
 **OnSuccess**: <code>[ListReferencesResponse](src/AmazonHealthomics/Models/ListReferencesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[ListReferencesError](src/AmazonHealthomics/Errors/ListReferencesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListReferencesResponse, ListReferencesError&gt;&gt; ListReferencesAsResult(ListReferencesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2387,6 +3342,33 @@ catch (ApiException<StartReferenceImportJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Referencestore.StartReferenceImportJobAsResult(new StartReferenceImportJobRequest
+{
+    ReferenceStoreId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartReferenceImportJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2405,6 +3387,8 @@ catch (ApiException<StartReferenceImportJobError> ex)
 **OnSuccess**: <code>[StartReferenceImportJobResponse](src/AmazonHealthomics/Models/StartReferenceImportJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[StartReferenceImportJobError](src/AmazonHealthomics/Errors/StartReferenceImportJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartReferenceImportJobResponse, StartReferenceImportJobError&gt;&gt; StartReferenceImportJobAsResult(StartReferenceImportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2457,6 +3441,30 @@ catch (ApiException<ListReferenceStores2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Referencestores.ListReferenceStores2AsResult(new ListReferenceStores2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListReferenceStoresResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2475,6 +3483,8 @@ catch (ApiException<ListReferenceStores2Error> ex)
 **OnSuccess**: <code>[ListReferenceStoresResponse](src/AmazonHealthomics/Models/ListReferenceStoresResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[ListReferenceStores2Error](src/AmazonHealthomics/Errors/ListReferenceStores2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListReferenceStoresResponse, ListReferenceStores2Error&gt;&gt; ListReferenceStores2AsResult(ListReferenceStores2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2527,6 +3537,30 @@ catch (ApiException<CancelRunError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Run.CancelRunAsResult(new CancelRunRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2545,6 +3579,8 @@ catch (ApiException<CancelRunError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[CancelRunError](src/AmazonHealthomics/Errors/CancelRunError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, CancelRunError&gt;&gt; CancelRunAsResult(CancelRunRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2593,6 +3629,30 @@ catch (ApiException<DeleteRunError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Run.DeleteRunAsResult(new DeleteRunRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2611,6 +3671,8 @@ catch (ApiException<DeleteRunError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[DeleteRunError](src/AmazonHealthomics/Errors/DeleteRunError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteRunError&gt;&gt; DeleteRunAsResult(DeleteRunRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2659,6 +3721,30 @@ catch (ApiException<GetRunError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Run.GetRunAsResult(new GetRunRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetRunResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2677,6 +3763,8 @@ catch (ApiException<GetRunError> ex)
 **OnSuccess**: <code>[GetRunResponse](src/AmazonHealthomics/Models/GetRunResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[GetRunError](src/AmazonHealthomics/Errors/GetRunError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetRunResponse, GetRunError&gt;&gt; GetRunAsResult(GetRunRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2729,6 +3817,34 @@ catch (ApiException<GetRunTaskError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Run.GetRunTaskAsResult(new GetRunTaskRequest
+{
+    Id = "some example string",
+    TaskId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetRunTaskResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2747,6 +3863,8 @@ catch (ApiException<GetRunTaskError> ex)
 **OnSuccess**: <code>[GetRunTaskResponse](src/AmazonHealthomics/Models/GetRunTaskResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[GetRunTaskError](src/AmazonHealthomics/Errors/GetRunTaskError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetRunTaskResponse, GetRunTaskError&gt;&gt; GetRunTaskAsResult(GetRunTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2795,6 +3913,30 @@ catch (ApiException<ListRunTasksError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Run.ListRunTasksAsResult(new ListRunTasksRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListRunTasksResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2813,6 +3955,8 @@ catch (ApiException<ListRunTasksError> ex)
 **OnSuccess**: <code>[ListRunTasksResponse](src/AmazonHealthomics/Models/ListRunTasksResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[ListRunTasksError](src/AmazonHealthomics/Errors/ListRunTasksError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListRunTasksResponse, ListRunTasksError&gt;&gt; ListRunTasksAsResult(ListRunTasksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2861,6 +4005,30 @@ catch (ApiException<ListRunsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Run.ListRunsAsResult(new ListRunsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListRunsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2879,6 +4047,8 @@ catch (ApiException<ListRunsError> ex)
 **OnSuccess**: <code>[ListRunsResponse](src/AmazonHealthomics/Models/ListRunsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[ListRunsError](src/AmazonHealthomics/Errors/ListRunsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListRunsResponse, ListRunsError&gt;&gt; ListRunsAsResult(ListRunsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2927,6 +4097,30 @@ catch (ApiException<ListRunsInBatchError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Run.ListRunsInBatchAsResult(new ListRunsInBatchRequest { BatchId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListRunsInBatchResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2945,6 +4139,8 @@ catch (ApiException<ListRunsInBatchError> ex)
 **OnSuccess**: <code>[ListRunsInBatchResponse](src/AmazonHealthomics/Models/ListRunsInBatchResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[ListRunsInBatchError](src/AmazonHealthomics/Errors/ListRunsInBatchError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListRunsInBatchResponse, ListRunsInBatchError&gt;&gt; ListRunsInBatchAsResult(ListRunsInBatchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2993,6 +4189,30 @@ catch (ApiException<StartRunError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Run.StartRunAsResult(new StartRunRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartRunResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3011,6 +4231,8 @@ catch (ApiException<StartRunError> ex)
 **OnSuccess**: <code>[StartRunResponse](src/AmazonHealthomics/Models/StartRunResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[StartRunError](src/AmazonHealthomics/Errors/StartRunError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartRunResponse, StartRunError&gt;&gt; StartRunAsResult(StartRunRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3063,6 +4285,30 @@ catch (ApiException<CreateRunGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RunGroup.CreateRunGroupAsResult(new CreateRunGroupRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateRunGroupResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3081,6 +4327,8 @@ catch (ApiException<CreateRunGroupError> ex)
 **OnSuccess**: <code>[CreateRunGroupResponse](src/AmazonHealthomics/Models/CreateRunGroupResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[CreateRunGroupError](src/AmazonHealthomics/Errors/CreateRunGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateRunGroupResponse, CreateRunGroupError&gt;&gt; CreateRunGroupAsResult(CreateRunGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3129,6 +4377,30 @@ catch (ApiException<DeleteRunGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RunGroup.DeleteRunGroupAsResult(new DeleteRunGroupRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3147,6 +4419,8 @@ catch (ApiException<DeleteRunGroupError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[DeleteRunGroupError](src/AmazonHealthomics/Errors/DeleteRunGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteRunGroupError&gt;&gt; DeleteRunGroupAsResult(DeleteRunGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3195,6 +4469,30 @@ catch (ApiException<GetRunGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RunGroup.GetRunGroupAsResult(new GetRunGroupRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetRunGroupResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3213,6 +4511,8 @@ catch (ApiException<GetRunGroupError> ex)
 **OnSuccess**: <code>[GetRunGroupResponse](src/AmazonHealthomics/Models/GetRunGroupResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[GetRunGroupError](src/AmazonHealthomics/Errors/GetRunGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetRunGroupResponse, GetRunGroupError&gt;&gt; GetRunGroupAsResult(GetRunGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3261,6 +4561,30 @@ catch (ApiException<ListRunGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RunGroup.ListRunGroupsAsResult(new ListRunGroupsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListRunGroupsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3279,6 +4603,8 @@ catch (ApiException<ListRunGroupsError> ex)
 **OnSuccess**: <code>[ListRunGroupsResponse](src/AmazonHealthomics/Models/ListRunGroupsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[ListRunGroupsError](src/AmazonHealthomics/Errors/ListRunGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListRunGroupsResponse, ListRunGroupsError&gt;&gt; ListRunGroupsAsResult(ListRunGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3327,6 +4653,30 @@ catch (ApiException<UpdateRunGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RunGroup.UpdateRunGroupAsResult(new UpdateRunGroupRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3345,6 +4695,8 @@ catch (ApiException<UpdateRunGroupError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[UpdateRunGroupError](src/AmazonHealthomics/Errors/UpdateRunGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateRunGroupError&gt;&gt; UpdateRunGroupAsResult(UpdateRunGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3397,6 +4749,30 @@ catch (ApiException<CancelRunBatchError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Runbatch.CancelRunBatchAsResult(new CancelRunBatchRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3415,6 +4791,8 @@ catch (ApiException<CancelRunBatchError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[CancelRunBatchError](src/AmazonHealthomics/Errors/CancelRunBatchError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, CancelRunBatchError&gt;&gt; CancelRunBatchAsResult(CancelRunBatchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3463,6 +4841,30 @@ catch (ApiException<DeleteBatchError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Runbatch.DeleteBatchAsResult(new DeleteBatchRequest { BatchId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3481,6 +4883,8 @@ catch (ApiException<DeleteBatchError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[DeleteBatchError](src/AmazonHealthomics/Errors/DeleteBatchError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteBatchError&gt;&gt; DeleteBatchAsResult(DeleteBatchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3529,6 +4933,30 @@ catch (ApiException<DeleteRunBatchError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Runbatch.DeleteRunBatchAsResult(new DeleteRunBatchRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3547,6 +4975,8 @@ catch (ApiException<DeleteRunBatchError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[DeleteRunBatchError](src/AmazonHealthomics/Errors/DeleteRunBatchError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteRunBatchError&gt;&gt; DeleteRunBatchAsResult(DeleteRunBatchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3595,6 +5025,30 @@ catch (ApiException<GetBatchError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Runbatch.GetBatchAsResult(new GetBatchRequest { BatchId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetBatchResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3613,6 +5067,8 @@ catch (ApiException<GetBatchError> ex)
 **OnSuccess**: <code>[GetBatchResponse](src/AmazonHealthomics/Models/GetBatchResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[GetBatchError](src/AmazonHealthomics/Errors/GetBatchError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetBatchResponse, GetBatchError&gt;&gt; GetBatchAsResult(GetBatchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3661,6 +5117,30 @@ catch (ApiException<ListBatchError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Runbatch.ListBatchAsResult(new ListBatchRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListBatchResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3679,6 +5159,8 @@ catch (ApiException<ListBatchError> ex)
 **OnSuccess**: <code>[ListBatchResponse](src/AmazonHealthomics/Models/ListBatchResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[ListBatchError](src/AmazonHealthomics/Errors/ListBatchError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListBatchResponse, ListBatchError&gt;&gt; ListBatchAsResult(ListBatchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3727,6 +5209,30 @@ catch (ApiException<StartRunBatchError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Runbatch.StartRunBatchAsResult(new StartRunBatchRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartRunBatchResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3745,6 +5251,8 @@ catch (ApiException<StartRunBatchError> ex)
 **OnSuccess**: <code>[StartRunBatchResponse](src/AmazonHealthomics/Models/StartRunBatchResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[StartRunBatchError](src/AmazonHealthomics/Errors/StartRunBatchError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartRunBatchResponse, StartRunBatchError&gt;&gt; StartRunBatchAsResult(StartRunBatchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3797,6 +5305,30 @@ catch (ApiException<CreateRunCacheError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Runcache.CreateRunCacheAsResult(new CreateRunCacheRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateRunCacheResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3815,6 +5347,8 @@ catch (ApiException<CreateRunCacheError> ex)
 **OnSuccess**: <code>[CreateRunCacheResponse](src/AmazonHealthomics/Models/CreateRunCacheResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[CreateRunCacheError](src/AmazonHealthomics/Errors/CreateRunCacheError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateRunCacheResponse, CreateRunCacheError&gt;&gt; CreateRunCacheAsResult(CreateRunCacheRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3863,6 +5397,30 @@ catch (ApiException<DeleteRunCacheError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Runcache.DeleteRunCacheAsResult(new DeleteRunCacheRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3881,6 +5439,8 @@ catch (ApiException<DeleteRunCacheError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[DeleteRunCacheError](src/AmazonHealthomics/Errors/DeleteRunCacheError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteRunCacheError&gt;&gt; DeleteRunCacheAsResult(DeleteRunCacheRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3929,6 +5489,30 @@ catch (ApiException<GetRunCacheError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Runcache.GetRunCacheAsResult(new GetRunCacheRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetRunCacheResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3947,6 +5531,8 @@ catch (ApiException<GetRunCacheError> ex)
 **OnSuccess**: <code>[GetRunCacheResponse](src/AmazonHealthomics/Models/GetRunCacheResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[GetRunCacheError](src/AmazonHealthomics/Errors/GetRunCacheError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetRunCacheResponse, GetRunCacheError&gt;&gt; GetRunCacheAsResult(GetRunCacheRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3995,6 +5581,30 @@ catch (ApiException<ListRunCachesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Runcache.ListRunCachesAsResult(new ListRunCachesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListRunCachesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4013,6 +5623,8 @@ catch (ApiException<ListRunCachesError> ex)
 **OnSuccess**: <code>[ListRunCachesResponse](src/AmazonHealthomics/Models/ListRunCachesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[ListRunCachesError](src/AmazonHealthomics/Errors/ListRunCachesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListRunCachesResponse, ListRunCachesError&gt;&gt; ListRunCachesAsResult(ListRunCachesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4061,6 +5673,30 @@ catch (ApiException<UpdateRunCacheError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Runcache.UpdateRunCacheAsResult(new UpdateRunCacheRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4079,6 +5715,8 @@ catch (ApiException<UpdateRunCacheError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[UpdateRunCacheError](src/AmazonHealthomics/Errors/UpdateRunCacheError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateRunCacheError&gt;&gt; UpdateRunCacheAsResult(UpdateRunCacheRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4134,6 +5772,33 @@ catch (ApiException<DeleteS3AccessPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.S3Accesspolicy.DeleteS3AccessPolicyAsResult(new DeleteS3AccessPolicyRequest
+{
+    S3AccessPointArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4152,6 +5817,8 @@ catch (ApiException<DeleteS3AccessPolicyError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[DeleteS3AccessPolicyError](src/AmazonHealthomics/Errors/DeleteS3AccessPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteS3AccessPolicyError&gt;&gt; DeleteS3AccessPolicyAsResult(DeleteS3AccessPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4203,6 +5870,33 @@ catch (ApiException<GetS3AccessPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.S3Accesspolicy.GetS3AccessPolicyAsResult(new GetS3AccessPolicyRequest
+{
+    S3AccessPointArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetS3AccessPolicyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4221,6 +5915,8 @@ catch (ApiException<GetS3AccessPolicyError> ex)
 **OnSuccess**: <code>[GetS3AccessPolicyResponse](src/AmazonHealthomics/Models/GetS3AccessPolicyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[GetS3AccessPolicyError](src/AmazonHealthomics/Errors/GetS3AccessPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetS3AccessPolicyResponse, GetS3AccessPolicyError&gt;&gt; GetS3AccessPolicyAsResult(GetS3AccessPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4272,6 +5968,33 @@ catch (ApiException<PutS3AccessPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.S3Accesspolicy.PutS3AccessPolicyAsResult(new PutS3AccessPolicyRequest
+{
+    S3AccessPointArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PutS3AccessPolicyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4290,6 +6013,8 @@ catch (ApiException<PutS3AccessPolicyError> ex)
 **OnSuccess**: <code>[PutS3AccessPolicyResponse](src/AmazonHealthomics/Models/PutS3AccessPolicyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[PutS3AccessPolicyError](src/AmazonHealthomics/Errors/PutS3AccessPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PutS3AccessPolicyResponse, PutS3AccessPolicyError&gt;&gt; PutS3AccessPolicyAsResult(PutS3AccessPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4346,6 +6071,34 @@ catch (ApiException<AbortMultipartReadSetUploadError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sequencestore.AbortMultipartReadSetUploadAsResult(new AbortMultipartReadSetUploadRequest
+{
+    SequenceStoreId = "some example string",
+    UploadId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4364,6 +6117,8 @@ catch (ApiException<AbortMultipartReadSetUploadError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[AbortMultipartReadSetUploadError](src/AmazonHealthomics/Errors/AbortMultipartReadSetUploadError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, AbortMultipartReadSetUploadError&gt;&gt; AbortMultipartReadSetUploadAsResult(AbortMultipartReadSetUploadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4415,6 +6170,33 @@ catch (ApiException<BatchDeleteReadSetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sequencestore.BatchDeleteReadSetAsResult(new BatchDeleteReadSetRequest
+{
+    SequenceStoreId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchDeleteReadSetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4433,6 +6215,8 @@ catch (ApiException<BatchDeleteReadSetError> ex)
 **OnSuccess**: <code>[BatchDeleteReadSetResponse](src/AmazonHealthomics/Models/BatchDeleteReadSetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[BatchDeleteReadSetError](src/AmazonHealthomics/Errors/BatchDeleteReadSetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchDeleteReadSetResponse, BatchDeleteReadSetError&gt;&gt; BatchDeleteReadSetAsResult(BatchDeleteReadSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4485,6 +6269,34 @@ catch (ApiException<CompleteMultipartReadSetUploadError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sequencestore.CompleteMultipartReadSetUploadAsResult(new CompleteMultipartReadSetUploadRequest
+{
+    SequenceStoreId = "some example string",
+    UploadId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CompleteMultipartReadSetUploadResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4503,6 +6315,8 @@ catch (ApiException<CompleteMultipartReadSetUploadError> ex)
 **OnSuccess**: <code>[CompleteMultipartReadSetUploadResponse](src/AmazonHealthomics/Models/CompleteMultipartReadSetUploadResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[CompleteMultipartReadSetUploadError](src/AmazonHealthomics/Errors/CompleteMultipartReadSetUploadError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CompleteMultipartReadSetUploadResponse, CompleteMultipartReadSetUploadError&gt;&gt; CompleteMultipartReadSetUploadAsResult(CompleteMultipartReadSetUploadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4554,6 +6368,33 @@ catch (ApiException<CreateMultipartReadSetUploadError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sequencestore.CreateMultipartReadSetUploadAsResult(new CreateMultipartReadSetUploadRequest
+{
+    SequenceStoreId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateMultipartReadSetUploadResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4572,6 +6413,8 @@ catch (ApiException<CreateMultipartReadSetUploadError> ex)
 **OnSuccess**: <code>[CreateMultipartReadSetUploadResponse](src/AmazonHealthomics/Models/CreateMultipartReadSetUploadResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[CreateMultipartReadSetUploadError](src/AmazonHealthomics/Errors/CreateMultipartReadSetUploadError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateMultipartReadSetUploadResponse, CreateMultipartReadSetUploadError&gt;&gt; CreateMultipartReadSetUploadAsResult(CreateMultipartReadSetUploadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4620,6 +6463,30 @@ catch (ApiException<CreateSequenceStoreError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sequencestore.CreateSequenceStoreAsResult(new CreateSequenceStoreRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateSequenceStoreResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4638,6 +6505,8 @@ catch (ApiException<CreateSequenceStoreError> ex)
 **OnSuccess**: <code>[CreateSequenceStoreResponse](src/AmazonHealthomics/Models/CreateSequenceStoreResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[CreateSequenceStoreError](src/AmazonHealthomics/Errors/CreateSequenceStoreError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateSequenceStoreResponse, CreateSequenceStoreError&gt;&gt; CreateSequenceStoreAsResult(CreateSequenceStoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4689,6 +6558,33 @@ catch (ApiException<DeleteSequenceStoreError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sequencestore.DeleteSequenceStoreAsResult(new DeleteSequenceStoreRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4707,6 +6603,8 @@ catch (ApiException<DeleteSequenceStoreError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[DeleteSequenceStoreError](src/AmazonHealthomics/Errors/DeleteSequenceStoreError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteSequenceStoreError&gt;&gt; DeleteSequenceStoreAsResult(DeleteSequenceStoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4760,6 +6658,35 @@ catch (ApiException<GetReadSetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sequencestore.GetReadSetAsResult(new GetReadSetRequest
+{
+    Id = "some example string",
+    SequenceStoreId = "some example string",
+    PartNumber = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetReadSetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4778,6 +6705,8 @@ catch (ApiException<GetReadSetError> ex)
 **OnSuccess**: <code>[GetReadSetResponse](src/AmazonHealthomics/Models/GetReadSetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[GetReadSetError](src/AmazonHealthomics/Errors/GetReadSetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetReadSetResponse, GetReadSetError&gt;&gt; GetReadSetAsResult(GetReadSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4830,6 +6759,34 @@ catch (ApiException<GetReadSetActivationJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sequencestore.GetReadSetActivationJobAsResult(new GetReadSetActivationJobRequest
+{
+    Id = "some example string",
+    SequenceStoreId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetReadSetActivationJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4848,6 +6805,8 @@ catch (ApiException<GetReadSetActivationJobError> ex)
 **OnSuccess**: <code>[GetReadSetActivationJobResponse](src/AmazonHealthomics/Models/GetReadSetActivationJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[GetReadSetActivationJobError](src/AmazonHealthomics/Errors/GetReadSetActivationJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetReadSetActivationJobResponse, GetReadSetActivationJobError&gt;&gt; GetReadSetActivationJobAsResult(GetReadSetActivationJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4900,6 +6859,34 @@ catch (ApiException<GetReadSetExportJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sequencestore.GetReadSetExportJobAsResult(new GetReadSetExportJobRequest
+{
+    SequenceStoreId = "some example string",
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetReadSetExportJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4918,6 +6905,8 @@ catch (ApiException<GetReadSetExportJobError> ex)
 **OnSuccess**: <code>[GetReadSetExportJobResponse](src/AmazonHealthomics/Models/GetReadSetExportJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[GetReadSetExportJobError](src/AmazonHealthomics/Errors/GetReadSetExportJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetReadSetExportJobResponse, GetReadSetExportJobError&gt;&gt; GetReadSetExportJobAsResult(GetReadSetExportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4970,6 +6959,34 @@ catch (ApiException<GetReadSetImportJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sequencestore.GetReadSetImportJobAsResult(new GetReadSetImportJobRequest
+{
+    Id = "some example string",
+    SequenceStoreId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetReadSetImportJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4988,6 +7005,8 @@ catch (ApiException<GetReadSetImportJobError> ex)
 **OnSuccess**: <code>[GetReadSetImportJobResponse](src/AmazonHealthomics/Models/GetReadSetImportJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[GetReadSetImportJobError](src/AmazonHealthomics/Errors/GetReadSetImportJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetReadSetImportJobResponse, GetReadSetImportJobError&gt;&gt; GetReadSetImportJobAsResult(GetReadSetImportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5040,6 +7059,34 @@ catch (ApiException<GetReadSetMetadataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sequencestore.GetReadSetMetadataAsResult(new GetReadSetMetadataRequest
+{
+    Id = "some example string",
+    SequenceStoreId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetReadSetMetadataResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5058,6 +7105,8 @@ catch (ApiException<GetReadSetMetadataError> ex)
 **OnSuccess**: <code>[GetReadSetMetadataResponse](src/AmazonHealthomics/Models/GetReadSetMetadataResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[GetReadSetMetadataError](src/AmazonHealthomics/Errors/GetReadSetMetadataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetReadSetMetadataResponse, GetReadSetMetadataError&gt;&gt; GetReadSetMetadataAsResult(GetReadSetMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5109,6 +7158,33 @@ catch (ApiException<GetSequenceStoreError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sequencestore.GetSequenceStoreAsResult(new GetSequenceStoreRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetSequenceStoreResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5127,6 +7203,8 @@ catch (ApiException<GetSequenceStoreError> ex)
 **OnSuccess**: <code>[GetSequenceStoreResponse](src/AmazonHealthomics/Models/GetSequenceStoreResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[GetSequenceStoreError](src/AmazonHealthomics/Errors/GetSequenceStoreError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetSequenceStoreResponse, GetSequenceStoreError&gt;&gt; GetSequenceStoreAsResult(GetSequenceStoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5178,6 +7256,33 @@ catch (ApiException<ListMultipartReadSetUploadsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sequencestore.ListMultipartReadSetUploadsAsResult(new ListMultipartReadSetUploadsRequest
+{
+    SequenceStoreId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListMultipartReadSetUploadsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5196,6 +7301,8 @@ catch (ApiException<ListMultipartReadSetUploadsError> ex)
 **OnSuccess**: <code>[ListMultipartReadSetUploadsResponse](src/AmazonHealthomics/Models/ListMultipartReadSetUploadsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[ListMultipartReadSetUploadsError](src/AmazonHealthomics/Errors/ListMultipartReadSetUploadsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListMultipartReadSetUploadsResponse, ListMultipartReadSetUploadsError&gt;&gt; ListMultipartReadSetUploadsAsResult(ListMultipartReadSetUploadsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5247,6 +7354,33 @@ catch (ApiException<ListReadSetActivationJobsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sequencestore.ListReadSetActivationJobsAsResult(new ListReadSetActivationJobsRequest
+{
+    SequenceStoreId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListReadSetActivationJobsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5265,6 +7399,8 @@ catch (ApiException<ListReadSetActivationJobsError> ex)
 **OnSuccess**: <code>[ListReadSetActivationJobsResponse](src/AmazonHealthomics/Models/ListReadSetActivationJobsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[ListReadSetActivationJobsError](src/AmazonHealthomics/Errors/ListReadSetActivationJobsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListReadSetActivationJobsResponse, ListReadSetActivationJobsError&gt;&gt; ListReadSetActivationJobsAsResult(ListReadSetActivationJobsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5316,6 +7452,33 @@ catch (ApiException<ListReadSetExportJobsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sequencestore.ListReadSetExportJobsAsResult(new ListReadSetExportJobsRequest
+{
+    SequenceStoreId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListReadSetExportJobsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5334,6 +7497,8 @@ catch (ApiException<ListReadSetExportJobsError> ex)
 **OnSuccess**: <code>[ListReadSetExportJobsResponse](src/AmazonHealthomics/Models/ListReadSetExportJobsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[ListReadSetExportJobsError](src/AmazonHealthomics/Errors/ListReadSetExportJobsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListReadSetExportJobsResponse, ListReadSetExportJobsError&gt;&gt; ListReadSetExportJobsAsResult(ListReadSetExportJobsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5385,6 +7550,33 @@ catch (ApiException<ListReadSetImportJobsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sequencestore.ListReadSetImportJobsAsResult(new ListReadSetImportJobsRequest
+{
+    SequenceStoreId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListReadSetImportJobsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5403,6 +7595,8 @@ catch (ApiException<ListReadSetImportJobsError> ex)
 **OnSuccess**: <code>[ListReadSetImportJobsResponse](src/AmazonHealthomics/Models/ListReadSetImportJobsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[ListReadSetImportJobsError](src/AmazonHealthomics/Errors/ListReadSetImportJobsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListReadSetImportJobsResponse, ListReadSetImportJobsError&gt;&gt; ListReadSetImportJobsAsResult(ListReadSetImportJobsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5455,6 +7649,34 @@ catch (ApiException<ListReadSetUploadPartsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sequencestore.ListReadSetUploadPartsAsResult(new ListReadSetUploadPartsRequest
+{
+    SequenceStoreId = "some example string",
+    UploadId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListReadSetUploadPartsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5473,6 +7695,8 @@ catch (ApiException<ListReadSetUploadPartsError> ex)
 **OnSuccess**: <code>[ListReadSetUploadPartsResponse](src/AmazonHealthomics/Models/ListReadSetUploadPartsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[ListReadSetUploadPartsError](src/AmazonHealthomics/Errors/ListReadSetUploadPartsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListReadSetUploadPartsResponse, ListReadSetUploadPartsError&gt;&gt; ListReadSetUploadPartsAsResult(ListReadSetUploadPartsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5524,6 +7748,33 @@ catch (ApiException<ListReadSetsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sequencestore.ListReadSetsAsResult(new ListReadSetsRequest
+{
+    SequenceStoreId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListReadSetsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5542,6 +7793,8 @@ catch (ApiException<ListReadSetsError> ex)
 **OnSuccess**: <code>[ListReadSetsResponse](src/AmazonHealthomics/Models/ListReadSetsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[ListReadSetsError](src/AmazonHealthomics/Errors/ListReadSetsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListReadSetsResponse, ListReadSetsError&gt;&gt; ListReadSetsAsResult(ListReadSetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5593,6 +7846,33 @@ catch (ApiException<StartReadSetActivationJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sequencestore.StartReadSetActivationJobAsResult(new StartReadSetActivationJobRequest
+{
+    SequenceStoreId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartReadSetActivationJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5611,6 +7891,8 @@ catch (ApiException<StartReadSetActivationJobError> ex)
 **OnSuccess**: <code>[StartReadSetActivationJobResponse](src/AmazonHealthomics/Models/StartReadSetActivationJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[StartReadSetActivationJobError](src/AmazonHealthomics/Errors/StartReadSetActivationJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartReadSetActivationJobResponse, StartReadSetActivationJobError&gt;&gt; StartReadSetActivationJobAsResult(StartReadSetActivationJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5662,6 +7944,33 @@ catch (ApiException<StartReadSetExportJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sequencestore.StartReadSetExportJobAsResult(new StartReadSetExportJobRequest
+{
+    SequenceStoreId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartReadSetExportJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5680,6 +7989,8 @@ catch (ApiException<StartReadSetExportJobError> ex)
 **OnSuccess**: <code>[StartReadSetExportJobResponse](src/AmazonHealthomics/Models/StartReadSetExportJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[StartReadSetExportJobError](src/AmazonHealthomics/Errors/StartReadSetExportJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartReadSetExportJobResponse, StartReadSetExportJobError&gt;&gt; StartReadSetExportJobAsResult(StartReadSetExportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5731,6 +8042,33 @@ catch (ApiException<StartReadSetImportJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sequencestore.StartReadSetImportJobAsResult(new StartReadSetImportJobRequest
+{
+    SequenceStoreId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartReadSetImportJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5749,6 +8087,8 @@ catch (ApiException<StartReadSetImportJobError> ex)
 **OnSuccess**: <code>[StartReadSetImportJobResponse](src/AmazonHealthomics/Models/StartReadSetImportJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[StartReadSetImportJobError](src/AmazonHealthomics/Errors/StartReadSetImportJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartReadSetImportJobResponse, StartReadSetImportJobError&gt;&gt; StartReadSetImportJobAsResult(StartReadSetImportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5803,6 +8143,36 @@ catch (ApiException<UploadReadSetPartError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sequencestore.UploadReadSetPartAsResult(new UploadReadSetPartRequest
+{
+    SequenceStoreId = "some example string",
+    UploadId = "some example string",
+    PartSource = "some example string",
+    PartNumber = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UploadReadSetPartResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5821,6 +8191,8 @@ catch (ApiException<UploadReadSetPartError> ex)
 **OnSuccess**: <code>[UploadReadSetPartResponse](src/AmazonHealthomics/Models/UploadReadSetPartResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[UploadReadSetPartError](src/AmazonHealthomics/Errors/UploadReadSetPartError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UploadReadSetPartResponse, UploadReadSetPartError&gt;&gt; UploadReadSetPartAsResult(UploadReadSetPartRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5873,6 +8245,30 @@ catch (ApiException<CreateSequenceStore2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sequencestores.CreateSequenceStore2AsResult(new CreateSequenceStore2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateSequenceStoreResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5891,6 +8287,8 @@ catch (ApiException<CreateSequenceStore2Error> ex)
 **OnSuccess**: <code>[CreateSequenceStoreResponse](src/AmazonHealthomics/Models/CreateSequenceStoreResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[CreateSequenceStore2Error](src/AmazonHealthomics/Errors/CreateSequenceStore2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateSequenceStoreResponse, CreateSequenceStore2Error&gt;&gt; CreateSequenceStore2AsResult(CreateSequenceStore2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5942,6 +8340,33 @@ catch (ApiException<DeleteSequenceStore2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sequencestores.DeleteSequenceStore2AsResult(new DeleteSequenceStore2Request
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5960,6 +8385,8 @@ catch (ApiException<DeleteSequenceStore2Error> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[DeleteSequenceStore2Error](src/AmazonHealthomics/Errors/DeleteSequenceStore2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteSequenceStore2Error&gt;&gt; DeleteSequenceStore2AsResult(DeleteSequenceStore2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6011,6 +8438,33 @@ catch (ApiException<GetSequenceStore2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sequencestores.GetSequenceStore2AsResult(new GetSequenceStore2Request
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetSequenceStoreResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6029,6 +8483,8 @@ catch (ApiException<GetSequenceStore2Error> ex)
 **OnSuccess**: <code>[GetSequenceStoreResponse](src/AmazonHealthomics/Models/GetSequenceStoreResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[GetSequenceStore2Error](src/AmazonHealthomics/Errors/GetSequenceStore2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetSequenceStoreResponse, GetSequenceStore2Error&gt;&gt; GetSequenceStore2AsResult(GetSequenceStore2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6077,6 +8533,30 @@ catch (ApiException<ListSequenceStoresError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sequencestores.ListSequenceStoresAsResult(new ListSequenceStoresRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListSequenceStoresResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6095,6 +8575,8 @@ catch (ApiException<ListSequenceStoresError> ex)
 **OnSuccess**: <code>[ListSequenceStoresResponse](src/AmazonHealthomics/Models/ListSequenceStoresResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[ListSequenceStoresError](src/AmazonHealthomics/Errors/ListSequenceStoresError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListSequenceStoresResponse, ListSequenceStoresError&gt;&gt; ListSequenceStoresAsResult(ListSequenceStoresRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6146,6 +8628,33 @@ catch (ApiException<UpdateSequenceStoreError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sequencestores.UpdateSequenceStoreAsResult(new UpdateSequenceStoreRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateSequenceStoreResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6164,6 +8673,8 @@ catch (ApiException<UpdateSequenceStoreError> ex)
 **OnSuccess**: <code>[UpdateSequenceStoreResponse](src/AmazonHealthomics/Models/UpdateSequenceStoreResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[UpdateSequenceStoreError](src/AmazonHealthomics/Errors/UpdateSequenceStoreError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateSequenceStoreResponse, UpdateSequenceStoreError&gt;&gt; UpdateSequenceStoreAsResult(UpdateSequenceStoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6216,6 +8727,30 @@ catch (ApiException<AcceptShareError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Share.AcceptShareAsResult(new AcceptShareRequest { ShareId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AcceptShareResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6234,6 +8769,8 @@ catch (ApiException<AcceptShareError> ex)
 **OnSuccess**: <code>[AcceptShareResponse](src/AmazonHealthomics/Models/AcceptShareResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[AcceptShareError](src/AmazonHealthomics/Errors/AcceptShareError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AcceptShareResponse, AcceptShareError&gt;&gt; AcceptShareAsResult(AcceptShareRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6282,6 +8819,30 @@ catch (ApiException<CreateShareError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Share.CreateShareAsResult(new CreateShareRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateShareResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6300,6 +8861,8 @@ catch (ApiException<CreateShareError> ex)
 **OnSuccess**: <code>[CreateShareResponse](src/AmazonHealthomics/Models/CreateShareResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[CreateShareError](src/AmazonHealthomics/Errors/CreateShareError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateShareResponse, CreateShareError&gt;&gt; CreateShareAsResult(CreateShareRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6348,6 +8911,30 @@ catch (ApiException<DeleteShareError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Share.DeleteShareAsResult(new DeleteShareRequest { ShareId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteShareResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6366,6 +8953,8 @@ catch (ApiException<DeleteShareError> ex)
 **OnSuccess**: <code>[DeleteShareResponse](src/AmazonHealthomics/Models/DeleteShareResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[DeleteShareError](src/AmazonHealthomics/Errors/DeleteShareError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteShareResponse, DeleteShareError&gt;&gt; DeleteShareAsResult(DeleteShareRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6414,6 +9003,30 @@ catch (ApiException<GetShareError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Share.GetShareAsResult(new GetShareRequest { ShareId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetShareResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6432,6 +9045,8 @@ catch (ApiException<GetShareError> ex)
 **OnSuccess**: <code>[GetShareResponse](src/AmazonHealthomics/Models/GetShareResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[GetShareError](src/AmazonHealthomics/Errors/GetShareError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetShareResponse, GetShareError&gt;&gt; GetShareAsResult(GetShareRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6480,6 +9095,30 @@ catch (ApiException<ListShares2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Share.ListShares2AsResult(new ListShares2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListSharesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6498,6 +9137,8 @@ catch (ApiException<ListShares2Error> ex)
 **OnSuccess**: <code>[ListSharesResponse](src/AmazonHealthomics/Models/ListSharesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[ListShares2Error](src/AmazonHealthomics/Errors/ListShares2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListSharesResponse, ListShares2Error&gt;&gt; ListShares2AsResult(ListShares2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6553,6 +9194,33 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsForResourceAsResult(new ListTagsForResourceRequest
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTagsForResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6571,6 +9239,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: <code>[ListTagsForResourceResponse](src/AmazonHealthomics/Models/ListTagsForResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonHealthomics/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTagsForResourceResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6619,6 +9289,30 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.TagResourceAsResult(new TagResourceRequest { ResourceArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6637,6 +9331,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonHealthomics/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6689,6 +9385,34 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.UntagResourceAsResult(new UntagResourceRequest
+{
+    ResourceArn = "some example string",
+    TagKeys = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6707,6 +9431,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonHealthomics/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6759,6 +9485,30 @@ catch (ApiException<CreateVariantStoreError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VariantStore.CreateVariantStoreAsResult(new CreateVariantStoreRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateVariantStoreResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6777,6 +9527,8 @@ catch (ApiException<CreateVariantStoreError> ex)
 **OnSuccess**: <code>[CreateVariantStoreResponse](src/AmazonHealthomics/Models/CreateVariantStoreResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[CreateVariantStoreError](src/AmazonHealthomics/Errors/CreateVariantStoreError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateVariantStoreResponse, CreateVariantStoreError&gt;&gt; CreateVariantStoreAsResult(CreateVariantStoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6828,6 +9580,33 @@ catch (ApiException<DeleteVariantStoreError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VariantStore.DeleteVariantStoreAsResult(new DeleteVariantStoreRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteVariantStoreResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6846,6 +9625,8 @@ catch (ApiException<DeleteVariantStoreError> ex)
 **OnSuccess**: <code>[DeleteVariantStoreResponse](src/AmazonHealthomics/Models/DeleteVariantStoreResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[DeleteVariantStoreError](src/AmazonHealthomics/Errors/DeleteVariantStoreError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteVariantStoreResponse, DeleteVariantStoreError&gt;&gt; DeleteVariantStoreAsResult(DeleteVariantStoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6897,6 +9678,33 @@ catch (ApiException<GetVariantStoreError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VariantStore.GetVariantStoreAsResult(new GetVariantStoreRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetVariantStoreResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6915,6 +9723,8 @@ catch (ApiException<GetVariantStoreError> ex)
 **OnSuccess**: <code>[GetVariantStoreResponse](src/AmazonHealthomics/Models/GetVariantStoreResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[GetVariantStoreError](src/AmazonHealthomics/Errors/GetVariantStoreError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetVariantStoreResponse, GetVariantStoreError&gt;&gt; GetVariantStoreAsResult(GetVariantStoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6966,6 +9776,33 @@ catch (ApiException<UpdateVariantStoreError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VariantStore.UpdateVariantStoreAsResult(new UpdateVariantStoreRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateVariantStoreResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6984,6 +9821,8 @@ catch (ApiException<UpdateVariantStoreError> ex)
 **OnSuccess**: <code>[UpdateVariantStoreResponse](src/AmazonHealthomics/Models/UpdateVariantStoreResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[UpdateVariantStoreError](src/AmazonHealthomics/Errors/UpdateVariantStoreError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateVariantStoreResponse, UpdateVariantStoreError&gt;&gt; UpdateVariantStoreAsResult(UpdateVariantStoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7036,6 +9875,30 @@ catch (ApiException<CreateVariantStore2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VariantStores.CreateVariantStore2AsResult(new CreateVariantStore2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateVariantStoreResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7054,6 +9917,8 @@ catch (ApiException<CreateVariantStore2Error> ex)
 **OnSuccess**: <code>[CreateVariantStoreResponse](src/AmazonHealthomics/Models/CreateVariantStoreResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[CreateVariantStore2Error](src/AmazonHealthomics/Errors/CreateVariantStore2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateVariantStoreResponse, CreateVariantStore2Error&gt;&gt; CreateVariantStore2AsResult(CreateVariantStore2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7105,6 +9970,33 @@ catch (ApiException<DeleteVariantStore2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VariantStores.DeleteVariantStore2AsResult(new DeleteVariantStore2Request
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteVariantStoreResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7123,6 +10015,8 @@ catch (ApiException<DeleteVariantStore2Error> ex)
 **OnSuccess**: <code>[DeleteVariantStoreResponse](src/AmazonHealthomics/Models/DeleteVariantStoreResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[DeleteVariantStore2Error](src/AmazonHealthomics/Errors/DeleteVariantStore2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteVariantStoreResponse, DeleteVariantStore2Error&gt;&gt; DeleteVariantStore2AsResult(DeleteVariantStore2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7174,6 +10068,33 @@ catch (ApiException<GetVariantStore2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VariantStores.GetVariantStore2AsResult(new GetVariantStore2Request
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetVariantStoreResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7192,6 +10113,8 @@ catch (ApiException<GetVariantStore2Error> ex)
 **OnSuccess**: <code>[GetVariantStoreResponse](src/AmazonHealthomics/Models/GetVariantStoreResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[GetVariantStore2Error](src/AmazonHealthomics/Errors/GetVariantStore2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetVariantStoreResponse, GetVariantStore2Error&gt;&gt; GetVariantStore2AsResult(GetVariantStore2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7240,6 +10163,30 @@ catch (ApiException<ListVariantStoresError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VariantStores.ListVariantStoresAsResult(new ListVariantStoresRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListVariantStoresResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7258,6 +10205,8 @@ catch (ApiException<ListVariantStoresError> ex)
 **OnSuccess**: <code>[ListVariantStoresResponse](src/AmazonHealthomics/Models/ListVariantStoresResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[ListVariantStoresError](src/AmazonHealthomics/Errors/ListVariantStoresError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListVariantStoresResponse, ListVariantStoresError&gt;&gt; ListVariantStoresAsResult(ListVariantStoresRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7309,6 +10258,33 @@ catch (ApiException<UpdateVariantStore2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VariantStores.UpdateVariantStore2AsResult(new UpdateVariantStore2Request
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateVariantStoreResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7327,6 +10303,8 @@ catch (ApiException<UpdateVariantStore2Error> ex)
 **OnSuccess**: <code>[UpdateVariantStoreResponse](src/AmazonHealthomics/Models/UpdateVariantStoreResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[UpdateVariantStore2Error](src/AmazonHealthomics/Errors/UpdateVariantStore2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateVariantStoreResponse, UpdateVariantStore2Error&gt;&gt; UpdateVariantStore2AsResult(UpdateVariantStore2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7382,6 +10360,33 @@ catch (ApiException<CreateAnnotationStoreVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VersionApi.CreateAnnotationStoreVersionAsResult(new CreateAnnotationStoreVersionRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateAnnotationStoreVersionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7400,6 +10405,8 @@ catch (ApiException<CreateAnnotationStoreVersionError> ex)
 **OnSuccess**: <code>[CreateAnnotationStoreVersionResponse](src/AmazonHealthomics/Models/CreateAnnotationStoreVersionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[CreateAnnotationStoreVersionError](src/AmazonHealthomics/Errors/CreateAnnotationStoreVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateAnnotationStoreVersionResponse, CreateAnnotationStoreVersionError&gt;&gt; CreateAnnotationStoreVersionAsResult(CreateAnnotationStoreVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7451,6 +10458,33 @@ catch (ApiException<CreateWorkflowVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VersionApi.CreateWorkflowVersionAsResult(new CreateWorkflowVersionRequest
+{
+    WorkflowId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateWorkflowVersionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7469,6 +10503,8 @@ catch (ApiException<CreateWorkflowVersionError> ex)
 **OnSuccess**: <code>[CreateWorkflowVersionResponse](src/AmazonHealthomics/Models/CreateWorkflowVersionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[CreateWorkflowVersionError](src/AmazonHealthomics/Errors/CreateWorkflowVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateWorkflowVersionResponse, CreateWorkflowVersionError&gt;&gt; CreateWorkflowVersionAsResult(CreateWorkflowVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7520,6 +10556,33 @@ catch (ApiException<DeleteAnnotationStoreVersions2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VersionApi.DeleteAnnotationStoreVersions2AsResult(new DeleteAnnotationStoreVersions2Request
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteAnnotationStoreVersionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7538,6 +10601,8 @@ catch (ApiException<DeleteAnnotationStoreVersions2Error> ex)
 **OnSuccess**: <code>[DeleteAnnotationStoreVersionsResponse](src/AmazonHealthomics/Models/DeleteAnnotationStoreVersionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[DeleteAnnotationStoreVersions2Error](src/AmazonHealthomics/Errors/DeleteAnnotationStoreVersions2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteAnnotationStoreVersionsResponse, DeleteAnnotationStoreVersions2Error&gt;&gt; DeleteAnnotationStoreVersions2AsResult(DeleteAnnotationStoreVersions2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7590,6 +10655,34 @@ catch (ApiException<DeleteWorkflowVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VersionApi.DeleteWorkflowVersionAsResult(new DeleteWorkflowVersionRequest
+{
+    WorkflowId = "some example string",
+    VersionName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7608,6 +10701,8 @@ catch (ApiException<DeleteWorkflowVersionError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[DeleteWorkflowVersionError](src/AmazonHealthomics/Errors/DeleteWorkflowVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteWorkflowVersionError&gt;&gt; DeleteWorkflowVersionAsResult(DeleteWorkflowVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7660,6 +10755,34 @@ catch (ApiException<GetAnnotationStoreVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VersionApi.GetAnnotationStoreVersionAsResult(new GetAnnotationStoreVersionRequest
+{
+    Name = "some example string",
+    VersionName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetAnnotationStoreVersionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7678,6 +10801,8 @@ catch (ApiException<GetAnnotationStoreVersionError> ex)
 **OnSuccess**: <code>[GetAnnotationStoreVersionResponse](src/AmazonHealthomics/Models/GetAnnotationStoreVersionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[GetAnnotationStoreVersionError](src/AmazonHealthomics/Errors/GetAnnotationStoreVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetAnnotationStoreVersionResponse, GetAnnotationStoreVersionError&gt;&gt; GetAnnotationStoreVersionAsResult(GetAnnotationStoreVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7730,6 +10855,34 @@ catch (ApiException<GetWorkflowVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VersionApi.GetWorkflowVersionAsResult(new GetWorkflowVersionRequest
+{
+    WorkflowId = "some example string",
+    VersionName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetWorkflowVersionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7748,6 +10901,8 @@ catch (ApiException<GetWorkflowVersionError> ex)
 **OnSuccess**: <code>[GetWorkflowVersionResponse](src/AmazonHealthomics/Models/GetWorkflowVersionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[GetWorkflowVersionError](src/AmazonHealthomics/Errors/GetWorkflowVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetWorkflowVersionResponse, GetWorkflowVersionError&gt;&gt; GetWorkflowVersionAsResult(GetWorkflowVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7799,6 +10954,33 @@ catch (ApiException<ListAnnotationStoreVersions2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VersionApi.ListAnnotationStoreVersions2AsResult(new ListAnnotationStoreVersions2Request
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAnnotationStoreVersionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7817,6 +10999,8 @@ catch (ApiException<ListAnnotationStoreVersions2Error> ex)
 **OnSuccess**: <code>[ListAnnotationStoreVersionsResponse](src/AmazonHealthomics/Models/ListAnnotationStoreVersionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[ListAnnotationStoreVersions2Error](src/AmazonHealthomics/Errors/ListAnnotationStoreVersions2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAnnotationStoreVersionsResponse, ListAnnotationStoreVersions2Error&gt;&gt; ListAnnotationStoreVersions2AsResult(ListAnnotationStoreVersions2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7868,6 +11052,33 @@ catch (ApiException<ListWorkflowVersionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VersionApi.ListWorkflowVersionsAsResult(new ListWorkflowVersionsRequest
+{
+    WorkflowId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListWorkflowVersionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7886,6 +11097,8 @@ catch (ApiException<ListWorkflowVersionsError> ex)
 **OnSuccess**: <code>[ListWorkflowVersionsResponse](src/AmazonHealthomics/Models/ListWorkflowVersionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[ListWorkflowVersionsError](src/AmazonHealthomics/Errors/ListWorkflowVersionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListWorkflowVersionsResponse, ListWorkflowVersionsError&gt;&gt; ListWorkflowVersionsAsResult(ListWorkflowVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7938,6 +11151,34 @@ catch (ApiException<UpdateAnnotationStoreVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VersionApi.UpdateAnnotationStoreVersionAsResult(new UpdateAnnotationStoreVersionRequest
+{
+    Name = "some example string",
+    VersionName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateAnnotationStoreVersionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7956,6 +11197,8 @@ catch (ApiException<UpdateAnnotationStoreVersionError> ex)
 **OnSuccess**: <code>[UpdateAnnotationStoreVersionResponse](src/AmazonHealthomics/Models/UpdateAnnotationStoreVersionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[UpdateAnnotationStoreVersionError](src/AmazonHealthomics/Errors/UpdateAnnotationStoreVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateAnnotationStoreVersionResponse, UpdateAnnotationStoreVersionError&gt;&gt; UpdateAnnotationStoreVersionAsResult(UpdateAnnotationStoreVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8008,6 +11251,34 @@ catch (ApiException<UpdateWorkflowVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VersionApi.UpdateWorkflowVersionAsResult(new UpdateWorkflowVersionRequest
+{
+    WorkflowId = "some example string",
+    VersionName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8026,6 +11297,8 @@ catch (ApiException<UpdateWorkflowVersionError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[UpdateWorkflowVersionError](src/AmazonHealthomics/Errors/UpdateWorkflowVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateWorkflowVersionError&gt;&gt; UpdateWorkflowVersionAsResult(UpdateWorkflowVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8078,6 +11351,30 @@ catch (ApiException<CreateWorkflowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workflow.CreateWorkflowAsResult(new CreateWorkflowRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateWorkflowResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8096,6 +11393,8 @@ catch (ApiException<CreateWorkflowError> ex)
 **OnSuccess**: <code>[CreateWorkflowResponse](src/AmazonHealthomics/Models/CreateWorkflowResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[CreateWorkflowError](src/AmazonHealthomics/Errors/CreateWorkflowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateWorkflowResponse, CreateWorkflowError&gt;&gt; CreateWorkflowAsResult(CreateWorkflowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8144,6 +11443,30 @@ catch (ApiException<DeleteWorkflowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workflow.DeleteWorkflowAsResult(new DeleteWorkflowRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8162,6 +11485,8 @@ catch (ApiException<DeleteWorkflowError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[DeleteWorkflowError](src/AmazonHealthomics/Errors/DeleteWorkflowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteWorkflowError&gt;&gt; DeleteWorkflowAsResult(DeleteWorkflowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8210,6 +11535,30 @@ catch (ApiException<GetWorkflowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workflow.GetWorkflowAsResult(new GetWorkflowRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetWorkflowResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8228,6 +11577,8 @@ catch (ApiException<GetWorkflowError> ex)
 **OnSuccess**: <code>[GetWorkflowResponse](src/AmazonHealthomics/Models/GetWorkflowResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[GetWorkflowError](src/AmazonHealthomics/Errors/GetWorkflowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetWorkflowResponse, GetWorkflowError&gt;&gt; GetWorkflowAsResult(GetWorkflowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8276,6 +11627,30 @@ catch (ApiException<ListWorkflowsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workflow.ListWorkflowsAsResult(new ListWorkflowsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListWorkflowsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8294,6 +11669,8 @@ catch (ApiException<ListWorkflowsError> ex)
 **OnSuccess**: <code>[ListWorkflowsResponse](src/AmazonHealthomics/Models/ListWorkflowsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[ListWorkflowsError](src/AmazonHealthomics/Errors/ListWorkflowsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListWorkflowsResponse, ListWorkflowsError&gt;&gt; ListWorkflowsAsResult(ListWorkflowsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8342,6 +11719,30 @@ catch (ApiException<UpdateWorkflowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workflow.UpdateWorkflowAsResult(new UpdateWorkflowRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8360,6 +11761,8 @@ catch (ApiException<UpdateWorkflowError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonHealthomics/Core/Exceptions/ApiException.cs)&lt;[UpdateWorkflowError](src/AmazonHealthomics/Errors/UpdateWorkflowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateWorkflowError&gt;&gt; UpdateWorkflowAsResult(UpdateWorkflowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
